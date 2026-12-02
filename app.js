@@ -1222,3 +1222,4 @@
 
   document.addEventListener("DOMContentLoaded", boot);
 })();
+["cmdSubNav", "clusterSubNav", "catSubNav", "aiModeNav", "dataSubNav", "secSubNav", "ambSubNav"].forEach(wireSubNav);
