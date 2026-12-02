@@ -924,3 +924,4 @@
     root.SevaPages = SevaPages;
   }
 })(typeof window !== "undefined" ? window : globalThis);
+<script src="js/ambulance.js" defer></script>
