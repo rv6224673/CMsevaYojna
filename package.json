@@ -1,0 +1,20 @@
+{
+  "name": "mp181-grievance-root-cause-intelligence",
+  "version": "2.0.0",
+  "description": "Government of Madhya Pradesh CM Helpline 181 — Grievance Root-Cause Intelligence & Repeat-Complaint Prevention Portal",
+  "scripts": {
+    "test": "node --test tests/core.test.mjs"
+  },
+  "keywords": [
+    "mp-cm-helpline-181",
+    "grievance-analytics",
+    "root-cause-intelligence",
+    "bilingual-nlp",
+    "govtech",
+    "accessibility-wcag"
+  ],
+  "license": "MIT"
+}
+"scripts": {
+    "test": "node --test tests/core.test.mjs tests/security.test.mjs"
+  },
