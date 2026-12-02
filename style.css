@@ -947,3 +947,175 @@ body {
   margin-bottom: 0;
   grid-template-columns: repeat(2, 1fr);
 }
+/* ============================================================================
+   DESKTOP PROPORTION, ASPECT-RATIO & GRID-BLOWOUT FIX (100% STRICT CSP SAFE)
+   ============================================================================ */
+html, body {
+  overflow-x: hidden;
+}
+
+/* Grid children ko overflow/stretch hone se rokna */
+.two-col-grid > *,
+.cards-grid-2 > *,
+.cards-grid-3 > *,
+.category-layout > *,
+.detail-grid > *,
+.kpi-strip > *,
+.filter-grid > *,
+.form-row-2 > * {
+  min-width: 0;
+}
+
+/* 30-Day SVG Chart ko har screen par sharp aspect ratio mein rakhna */
+.chart-svg {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1000 / 260;
+  max-height: 280px;
+}
+
+.mp-svg {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 600 / 320;
+  max-height: 330px;
+}
+
+/* Desktop & Laptop Screens (1025px+) ke liye balanced widescreen ratio */
+@media (min-width: 1025px) {
+  body[data-font="md"] {
+    font-size: 14.5px;
+  }
+
+  .container {
+    width: min(96%, 1440px);
+    max-width: 1440px;
+    padding: 0 20px;
+  }
+
+  /* Compact Single-Row Masthead */
+  .gov-header {
+    padding: 12px 0;
+  }
+
+  .header-inner {
+    flex-wrap: nowrap;
+    gap: 18px;
+  }
+
+  .brand-lockup {
+    flex: 1 1 auto;
+    max-width: none;
+    gap: 12px;
+  }
+
+  .emblem-box {
+    width: 46px;
+    height: 46px;
+  }
+
+  .portal-title {
+    font-size: 1.22rem;
+    line-height: 1.25;
+  }
+
+  .portal-subtitle {
+    font-size: 0.82rem;
+  }
+
+  .header-actions {
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* Saare 7 Tabs ek hi single row mein fit rahein */
+  .nav-inner {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 4px;
+    padding-top: 5px;
+    scrollbar-width: thin;
+  }
+
+  .nav-tab {
+    flex: 1 0 auto;
+    text-align: center;
+    padding: 9px 11px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+
+  /* Compact KPI Strip taaki content bina zyada scroll ke dikhe */
+  .kpi-strip {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+    margin-bottom: 14px;
+  }
+
+  .kpi-card {
+    padding: 11px 14px;
+  }
+
+  .kpi-value {
+    font-size: 1.42rem;
+  }
+
+  /* Balanced Sub-Nav & Panels */
+  .subnav-bar {
+    flex-wrap: nowrap;
+    padding: 5px;
+    margin-bottom: 14px;
+  }
+
+  .subnav-btn {
+    min-width: 0;
+    padding: 8px 12px;
+    font-size: 0.8rem;
+  }
+
+  .panel {
+    padding: 16px 18px;
+    margin-bottom: 14px;
+  }
+
+  /* Equal-Height Left & Right Boxes (55% / 45% clean split) */
+  .two-col-grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: stretch;
+    gap: 16px;
+    margin-bottom: 14px;
+  }
+
+  .map-frame-wrap {
+    flex: 1 1 auto;
+    min-height: 310px;
+    height: auto;
+  }
+
+  .route-map-wrap {
+    flex: 1 1 auto;
+    min-height: 360px;
+    height: auto;
+  }
+
+  /* Fixed Clean 2-Column aur 3-Column Grids (no uneven orphan stretching) */
+  .cards-grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .cards-grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .category-layout {
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .detail-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
