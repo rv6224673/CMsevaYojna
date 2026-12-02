@@ -1219,7 +1219,16 @@
 
     await loadAreaSearch("Bhopal");
   }
-
+if (window.SevaAmbulance) {
+      state.ambulanceCtrl = window.SevaAmbulance.initBrowserController(
+        () => state,
+        logAudit,
+        showToast
+      );
+    }
   document.addEventListener("DOMContentLoaded", boot);
 })();
 ["cmdSubNav", "clusterSubNav", "catSubNav", "aiModeNav", "dataSubNav", "secSubNav", "ambSubNav"].forEach(wireSubNav);
+if (state.ambulanceCtrl) {
+      state.ambulanceCtrl.refresh();
+    }
