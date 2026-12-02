@@ -1,0 +1,2220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MP CM Helpline 181 — Area Search, Satellite Map & Multi-Mode AI Hub</title>
+  <style>
+    /* ======================================================================
+       THEME 1 (DEFAULT): EXECUTIVE GRAY & LIGHT SKIN (WARM BEIGE-IVORY)
+       ====================================================================== */
+    :root {
+      --bg-top: #e8e5e0;
+      --bg-bottom: #dfe2e6;
+      --hero-bg: linear-gradient(135deg, #f5e6d7 0%, #efe1d2 55%, #e6e7ea 100%);
+      --hero-border: #d4bfa9;
+
+      --panel: #faf5ef;
+      --panel-alt: #f5efe7;
+      --tile: #eef0f3;
+      --tile-border: #d7dce2;
+      --input-bg: #ffffff;
+      --border: #d5cfc7;
+      --divider: #e4ddd4;
+
+      --text: #1e242c;
+      --sub: #47505c;
+      --muted: #69727e;
+
+      --primary: #2d3643;
+      --primary-hover: #1e252f;
+      --accent: #9c5d39;
+      --accent-soft: #f3e2d2;
+      --accent-border: #d9bba0;
+      --accent-text: #6e3d21;
+
+      --line-total: #335473;
+      --line-repeat: #b83b2e;
+      --bar-sec: #c47a35;
+      --green-bg: #ebf4ee;
+      --green-border: #bddbc7;
+      --green-text: #1c5436;
+      --red-bg: #fbeaea;
+      --red-border: #efc1c1;
+      --red-text: #94231b;
+      --amber-bg: #fcf3e4;
+      --amber-border: #ebd0a7;
+      --amber-text: #854b12;
+
+      --svg-grid: #dfd7cc;
+      --svg-label: #646d79;
+      --shadow-sm: 0 2px 6px rgba(30, 36, 44, 0.05);
+      --shadow-md: 0 8px 24px rgba(30, 36, 44, 0.08);
+    }
+
+    body[data-theme="formal-gray"] {
+      --bg-top: #e3e6ea;
+      --bg-bottom: #d8dde3;
+      --hero-bg: linear-gradient(135deg, #f4f6f8 0%, #eaedf1 60%, #e1e5eb 100%);
+      --hero-border: #c5ccd6;
+      --panel: #f8f9fb;
+      --panel-alt: #f1f3f6;
+      --tile: #eceff3;
+      --tile-border: #d3d9e1;
+      --border: #cfd5de;
+      --divider: #e2e6ec;
+      --accent: #2c4c6e;
+      --accent-soft: #e6edf5;
+      --accent-border: #bdd0e4;
+      --accent-text: #1f3a56;
+      --svg-grid: #dce1e8;
+    }
+
+    body[data-theme="warm-sand"] {
+      --bg-top: #efe3d5;
+      --bg-bottom: #e5d5c3;
+      --hero-bg: linear-gradient(135deg, #f8ebdd 0%, #f1dec9 60%, #ead6c0 100%);
+      --hero-border: #d2b699;
+      --panel: #fdf8f2;
+      --panel-alt: #f7ede1;
+      --tile: #f3e7d9;
+      --tile-border: #e1ccb5;
+      --border: #dcc6b0;
+      --divider: #e9d9c8;
+      --primary: #42352c;
+      --primary-hover: #2e241d;
+      --accent: #944e2b;
+      --accent-soft: #f2decb;
+      --accent-border: #d6b292;
+      --accent-text: #663319;
+      --svg-grid: #e3d3c2;
+    }
+
+    body[data-theme="dark"] {
+      --bg-top: #090e1a;
+      --bg-bottom: #060a13;
+      --hero-bg: linear-gradient(135deg, #111a2e 0%, #172038 100%);
+      --hero-border: #2c3e5e;
+      --panel: #101828;
+      --panel-alt: #0d1524;
+      --tile: #0b1220;
+      --tile-border: #1f2c42;
+      --input-bg: #0b1220;
+      --border: #1e2a3f;
+      --divider: #1a2538;
+      --text: #f3f6fa;
+      --sub: #cbd5e1;
+      --muted: #94a3b8;
+      --primary: #0ea5e9;
+      --primary-hover: #0284c7;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --accent-border: rgba(56, 189, 248, 0.35);
+      --accent-text: #7dd3fc;
+      --line-total: #38bdf8;
+      --line-repeat: #f87171;
+      --bar-sec: #f59e0b;
+      --green-bg: rgba(16, 185, 129, 0.12);
+      --green-border: rgba(16, 185, 129, 0.35);
+      --green-text: #6ee7b7;
+      --red-bg: rgba(239, 68, 68, 0.14);
+      --red-border: rgba(239, 68, 68, 0.38);
+      --red-text: #fca5a5;
+      --amber-bg: rgba(245, 158, 11, 0.12);
+      --amber-border: rgba(245, 158, 11, 0.35);
+      --amber-text: #fcd34d;
+      --svg-grid: #1e293b;
+      --svg-label: #94a3b8;
+      --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      transition: background 0.25s ease, color 0.2s ease;
+    }
+
+    .container {
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: 20px 18px 44px;
+    }
+
+    .hidden { display: none !important; }
+
+    /* TOP BAR + THEME SWITCHER */
+    .theme-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .brand-tag {
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .theme-pills { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .theme-pills span { font-size: 0.73rem; font-weight: 700; color: var(--muted); margin-right: 4px; }
+
+    .theme-btn {
+      background: var(--panel);
+      color: var(--sub);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .theme-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .theme-btn.active { background: var(--primary); border-color: var(--primary); color: #ffffff; }
+
+    /* 1. SEARCH PANEL */
+    .search-panel {
+      background: var(--hero-bg);
+      border: 1px solid var(--hero-border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .search-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .search-top h1 { font-size: 1.26rem; font-weight: 800; letter-spacing: -0.3px; }
+
+    .status-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent-text);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .search-form { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .search-input, .field-input, .field-textarea, .field-select {
+      background: var(--input-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      outline: none;
+      width: 100%;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-input { flex: 1; min-width: 240px; }
+
+    .search-input:focus, .field-input:focus, .field-textarea:focus, .field-select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(156, 93, 57, 0.14);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 20px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); transform: translateY(-1px); }
+    .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-outline {
+      background: var(--input-bg);
+      color: var(--sub);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-outline:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+    .btn-outline:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .quick-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 13px; }
+    .quick-chips span { font-size: 0.74rem; color: var(--muted); font-weight: 700; text-transform: uppercase; }
+
+    .chip {
+      background: var(--input-bg);
+      color: var(--sub);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 13px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip:hover { border-color: var(--accent); color: var(--accent); }
+    .chip.active { background: var(--primary); border-color: var(--primary); color: #ffffff; }
+
+    /* 2. NAGAR DETAILS PANEL */
+    .nagar-panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nagar-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .nagar-head h2 { font-size: 0.99rem; font-weight: 800; }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(140px, 1fr));
+      gap: 10px;
+      margin-bottom: 13px;
+    }
+
+    .detail-tile {
+      background: var(--tile);
+      border: 1px solid var(--tile-border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .detail-tile small {
+      display: block;
+      font-size: 0.67rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .detail-tile strong { display: block; font-size: 0.87rem; margin-top: 3px; }
+
+    .nagar-chips-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+    .nagar-chips-wrap span { font-size: 0.76rem; color: var(--accent-text); font-weight: 700; margin-right: 4px; }
+
+    .nagar-chip {
+      background: var(--tile);
+      color: var(--text);
+      border: 1px solid var(--tile-border);
+      border-radius: 8px;
+      padding: 5px 11px;
+      font-size: 0.77rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .nagar-chip:hover { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent-text); }
+    .nagar-chip.active { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+
+    /* 3. TOP 2 BOXES & GENERAL BOX */
+    .top-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .top-grid .box { margin-bottom: 0; }
+
+    .box-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--divider);
+    }
+
+    .box-head h2 { font-size: 1.03rem; font-weight: 800; }
+    .box-sub { font-size: 0.78rem; color: var(--muted); font-weight: 500; }
+
+    /* MAP */
+    .map-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .style-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .map-btn {
+      background: var(--tile);
+      color: var(--sub);
+      border: 1px solid var(--tile-border);
+      border-radius: 8px;
+      padding: 5px 11px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .map-btn:hover { border-color: var(--primary); color: var(--text); }
+    .map-btn.active { background: var(--primary); border-color: var(--primary); color: #ffffff; }
+
+    .map-frame-wrap {
+      position: relative;
+      width: 100%;
+      height: 300px;
+      background: var(--tile);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .map-frame-wrap iframe { width: 100%; height: 100%; border: 0; transition: filter 0.25s ease; }
+    .map-frame-wrap iframe.dark-filter { filter: invert(92%) hue-rotate(180deg) brightness(95%) contrast(90%); }
+
+    .area-meta-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 11px;
+    }
+
+    .mini-stat {
+      background: var(--tile);
+      border: 1px solid var(--tile-border);
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .mini-stat small { display: block; font-size: 0.67rem; color: var(--muted); text-transform: uppercase; font-weight: 700; }
+    .mini-stat strong { display: block; font-size: 1.12rem; margin-top: 2px; color: var(--line-total); }
+
+    .area-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--sub);
+      margin-top: auto;
+    }
+
+    .ext-link { color: var(--accent); text-decoration: none; font-weight: 700; }
+    .ext-link:hover { text-decoration: underline; }
+
+    /* DEPT BARS */
+    .legend-row { display: flex; gap: 16px; font-size: 0.77rem; font-weight: 600; color: var(--sub); margin-bottom: 12px; }
+    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: middle; }
+    .dept-list { display: flex; flex-direction: column; gap: 10px; flex: 1; }
+
+    .dept-item { background: var(--tile); border: 1px solid var(--tile-border); border-radius: 10px; padding: 10px 13px; }
+    .dept-top { display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 6px; gap: 8px; }
+    .dept-top span { color: var(--muted); font-size: 0.75rem; white-space: nowrap; font-weight: 600; }
+    .bar-row { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .bar-track { flex: 1; height: 8px; background: var(--divider); border-radius: 999px; overflow: hidden; }
+    .bar-fill-slate { height: 100%; background: var(--line-total); border-radius: 999px; }
+    .bar-fill-amber { height: 100%; background: var(--bar-sec); border-radius: 999px; }
+    .bar-val { width: 42px; text-align: right; font-size: 0.74rem; font-weight: 700; color: var(--sub); }
+
+    .solution-tip {
+      margin-top: 12px;
+      background: var(--green-bg);
+      border: 1px solid var(--green-border);
+      border-left: 4px solid var(--green-text);
+      border-radius: 9px;
+      padding: 10px 13px;
+      font-size: 0.81rem;
+      color: var(--green-text);
+    }
+
+    /* 30-DAY SVG VOLUME CHART */
+    .chart-box-inner {
+      position: relative;
+      background: var(--tile);
+      border: 1px solid var(--tile-border);
+      border-radius: 11px;
+      padding: 14px 14px 8px;
+    }
+
+    .chart-svg { width: 100%; height: 260px; display: block; }
+    .svg-grid { stroke: var(--svg-grid); stroke-width: 1; }
+    .svg-label { fill: var(--svg-label); font-size: 11px; font-weight: 600; }
+    .svg-line-tot { fill: none; stroke: var(--line-total); stroke-width: 2.6; }
+    .svg-line-rep { fill: none; stroke: var(--line-repeat); stroke-width: 2.6; }
+    .svg-dot-tot { fill: var(--line-total); }
+    .svg-dot-rep { fill: var(--line-repeat); }
+
+    .chart-tooltip {
+      position: absolute;
+      pointer-events: none;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 11px;
+      font-size: 0.77rem;
+      color: var(--text);
+      box-shadow: var(--shadow-md);
+      display: none;
+      z-index: 10;
+      white-space: nowrap;
+    }
+
+    .chart-summary-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 11px;
+      font-size: 0.81rem;
+      color: var(--sub);
+      font-weight: 500;
+    }
+
+    /* PILLS */
+    .pill { padding: 4px 11px; border-radius: 999px; font-weight: 700; font-size: 0.73rem; display: inline-block; }
+    .pill-red   { background: var(--red-bg); color: var(--red-text); border: 1px solid var(--red-border); }
+    .pill-green { background: var(--green-bg); color: var(--green-text); border: 1px solid var(--green-border); }
+    .pill-skin  { background: var(--accent-soft); color: var(--accent-text); border: 1px solid var(--accent-border); }
+    .pill-slate { background: var(--tile); color: var(--text); border: 1px solid var(--tile-border); }
+    .pill-amber { background: var(--amber-bg); color: var(--amber-text); border: 1px solid var(--amber-border); }
+
+    /* ======================================================================
+       5. MULTI-MODE AI HUB
+       ====================================================================== */
+    .ai-box { background: var(--panel); border: 1px solid var(--hero-border); }
+
+    .ai-mode-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      padding: 6px;
+      background: var(--tile);
+      border: 1px solid var(--tile-border);
+      border-radius: 12px;
+    }
+
+    .ai-mode-btn {
+      flex: 1;
+      min-width: 190px;
+      background: transparent;
+      color: var(--sub);
+      border: 1px solid transparent;
+      border-radius: 9px;
+      padding: 9px 14px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .ai-mode-btn:hover { color: var(--text); background: var(--panel); }
+
+    .ai-mode-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .ai-pane { display: none; }
+    .ai-pane.active { display: block; }
+
+    .ai-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 18px; }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+    .field-group { margin-bottom: 11px; }
+
+    .field-group label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.35px;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .sample-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+
+    .consent-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      border-radius: 9px;
+      padding: 9px 12px;
+      margin-bottom: 12px;
+      font-size: 0.79rem;
+      color: var(--amber-text);
+      font-weight: 600;
+    }
+
+    .ai-result-card {
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .code-box {
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.79rem;
+      color: var(--text);
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin-top: 4px;
+    }
+
+    .root-box {
+      background: var(--tile);
+      border: 1px solid var(--tile-border);
+      border-left: 4px solid var(--line-total);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      color: var(--text);
+    }
+
+    .sol-box {
+      background: var(--green-bg);
+      border: 1px solid var(--green-border);
+      border-left: 4px solid var(--green-text);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.81rem;
+      color: var(--green-text);
+    }
+
+    .sol-box ol { padding-left: 18px; margin-top: 4px; }
+    .sol-box li { margin-bottom: 4px; }
+
+    .sim-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 6px 10px;
+      font-size: 0.77rem;
+      margin-top: 5px;
+    }
+
+    .feed-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 210px;
+      overflow-y: auto;
+      margin-top: 7px;
+    }
+
+    .feed-item {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 0.8rem;
+    }
+
+    .feed-top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; margin-bottom: 4px; }
+
+    /* MODE 2: OFFICER DIRECTIVE */
+    .directive-controls {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr auto auto;
+      gap: 10px;
+      align-items: end;
+      margin-bottom: 14px;
+    }
+
+    .directive-paper {
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 16px 18px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+      line-height: 1.65;
+      white-space: pre-wrap;
+      color: var(--text);
+      min-height: 210px;
+    }
+
+    /* MODE 3: AI AREA ANALYST CHAT */
+    .chat-window {
+      background: var(--tile);
+      border: 1px solid var(--tile-border);
+      border-radius: 12px;
+      padding: 14px;
+      height: 280px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .chat-msg {
+      max-width: 84%;
+      padding: 10px 13px;
+      border-radius: 11px;
+      font-size: 0.84rem;
+      line-height: 1.5;
+    }
+
+    .chat-ai {
+      align-self: flex-start;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      color: var(--text);
+    }
+
+    .chat-user {
+      align-self: flex-end;
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .chat-quick-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .chat-form {
+      display: flex;
+      gap: 10px;
+    }
+
+    details {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 11px;
+    }
+
+    details summary { cursor: pointer; font-size: 0.78rem; font-weight: 700; color: var(--accent-text); }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--primary);
+      border: 1px solid var(--border);
+      color: #ffffff;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      z-index: 1000;
+      box-shadow: var(--shadow-md);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 960px) {
+      .top-grid, .ai-grid { grid-template-columns: 1fr; }
+      .detail-grid { grid-template-columns: repeat(2, 1fr); }
+      .directive-controls { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      .detail-grid, .form-row-2, .directive-controls { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body data-theme="skin-gray">
+  <div class="container">
+    <!-- TOP EXECUTIVE BAR WITH THEME SWITCHER -->
+    <div class="theme-bar">
+      <div class="brand-tag">Madhya Pradesh Public Service Management • CM Helpline 181 Analytics</div>
+      <div class="theme-pills">
+        <span>Theme:</span>
+        <button type="button" class="theme-btn active" data-theme-pick="skin-gray">Light Skin &amp; Gray</button>
+        <button type="button" class="theme-btn" data-theme-pick="formal-gray">Formal Gray</button>
+        <button type="button" class="theme-btn" data-theme-pick="warm-sand">Warm Sand</button>
+        <button type="button" class="theme-btn" data-theme-pick="dark">Dark</button>
+      </div>
+    </div>
+
+    <!-- 1. BUILT-IN AREA SEARCH ENGINE -->
+    <section class="search-panel">
+      <div class="search-top">
+        <h1>MP CM Helpline 181 — Area Search, Satellite Map &amp; Multi-Mode AI Hub</h1>
+        <span id="searchStatus" class="status-tag">Ready • Live Geo Search Engine</span>
+      </div>
+
+      <form id="areaSearchForm" class="search-form">
+        <input
+          type="text"
+          id="areaQuery"
+          class="search-input"
+          value="Bhopal"
+          placeholder="Search any MP city, nagar or colony (e.g. Bhopal, MP Nagar, Gwalior, Morar, Mandideep, Vijay Nagar Indore)..."
+          required
+        />
+        <button type="submit" class="btn-primary">Search Area Data</button>
+      </form>
+
+      <div class="quick-chips">
+        <span>Quick MP Cities:</span>
+        <button type="button" class="chip active" data-place="Bhopal">Bhopal</button>
+        <button type="button" class="chip" data-place="Mandideep">Mandideep</button>
+        <button type="button" class="chip" data-place="Indore">Indore</button>
+        <button type="button" class="chip" data-place="Jabalpur">Jabalpur</button>
+        <button type="button" class="chip" data-place="Gwalior">Gwalior</button>
+        <button type="button" class="chip" data-place="Ujjain">Ujjain</button>
+        <button type="button" class="chip" data-place="Rewa">Rewa</button>
+      </div>
+    </section>
+
+    <!-- 2. NAGAR & MORE AREA DETAILS PANEL -->
+    <section class="nagar-panel">
+      <div class="nagar-head">
+        <h2 id="nagarPanelTitle">Area Details &amp; Nagars — Bhopal</h2>
+        <span class="pill pill-skin" id="activeNagarBadge">Active Nagar: Bhopal</span>
+      </div>
+
+      <div class="detail-grid">
+        <div class="detail-tile">
+          <small>Selected Area / Nagar</small>
+          <strong id="detNagar">Bhopal</strong>
+        </div>
+        <div class="detail-tile">
+          <small>Tehsil / Nagar Nigam</small>
+          <strong id="detTehsil">Huzur Tehsil / BMC</strong>
+        </div>
+        <div class="detail-tile">
+          <small>District &amp; State</small>
+          <strong id="detDistrict">Bhopal, Madhya Pradesh</strong>
+        </div>
+        <div class="detail-tile">
+          <small>Pincode / Geo Coordinates</small>
+          <strong id="detPin">462001 • 23.260, 77.413</strong>
+        </div>
+      </div>
+
+      <div class="nagar-chips-wrap">
+        <span>Nearby Nagars / Wards (Click to Inspect):</span>
+        <div id="nagarChipsContainer" style="display:flex; flex-wrap:wrap; gap:7px;"></div>
+      </div>
+    </section>
+
+    <!-- 3. TOP 2 BOXES: SATELLITE/STREET MAP + DEPT REPEAT BARS -->
+    <div class="top-grid">
+      <section class="box">
+        <div class="box-head">
+          <h2 id="mapTitle">Area Hotspot Map — Bhopal</h2>
+          <span class="box-sub" id="coordLabel">23.2599° N, 77.4126° E</span>
+        </div>
+
+        <div class="map-toolbar">
+          <div class="style-pills">
+            <button type="button" class="map-btn active" data-style="street">🗺️ Street</button>
+            <button type="button" class="map-btn" data-style="satellite">🛰️ Satellite</button>
+            <button type="button" class="map-btn" data-style="hybrid">🛰️ Hybrid (Labels)</button>
+            <button type="button" class="map-btn" data-style="dark">🌙 Dark</button>
+          </div>
+          <span class="box-sub" id="mapStyleLabel">Mode: Street Map</span>
+        </div>
+
+        <div class="map-frame-wrap">
+          <iframe id="liveMapFrame" title="Searched Area Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+
+        <div class="area-meta-strip">
+          <div class="mini-stat">
+            <small>30-Day Complaints</small>
+            <strong id="areaTotalCount">--</strong>
+          </div>
+          <div class="mini-stat">
+            <small>Repeat Rate</small>
+            <strong id="areaRepeatRate" style="color:var(--bar-sec);">--%</strong>
+          </div>
+          <div class="mini-stat">
+            <small>Top Issue Share</small>
+            <strong id="areaTopShare" style="color:var(--line-repeat);">--%</strong>
+          </div>
+        </div>
+
+        <div class="area-footer">
+          <span id="resolvedPlaceName">Location: Bhopal, Madhya Pradesh, India</span>
+          <a id="googleNewsLink" class="ext-link" href="#" target="_blank" rel="noopener noreferrer">
+            Search Live Civic News ↗
+          </a>
+        </div>
+      </section>
+
+      <section class="box">
+        <div class="box-head">
+          <h2 id="deptTitle">Repeat vs Reopened by Dept — Bhopal</h2>
+          <span class="box-sub">Resolution-quality diagnostic</span>
+        </div>
+
+        <div class="legend-row">
+          <span><i class="dot" style="background:var(--line-total);"></i>Repeat Rate %</span>
+          <span><i class="dot" style="background:var(--bar-sec);"></i>Reopened / Unsatisfied %</span>
+        </div>
+
+        <div id="deptBarsList" class="dept-list"></div>
+        <div id="areaSolutionTip" class="solution-tip"></div>
+      </section>
+    </div>
+
+    <!-- 4. BOTTOM BOX: 30-DAY DAILY GRIEVANCE VOLUME -->
+    <section class="box">
+      <div class="box-head">
+        <h2>30-Day Daily Grievance Volume: Total vs Repeat / Reopened (<span id="trendAreaLabel">Bhopal</span>)</h2>
+        <span class="box-sub">Identifies emerging systemic failure waves</span>
+      </div>
+
+      <div class="legend-row">
+        <span><i class="dot" style="background:var(--line-total);"></i>Total Grievances</span>
+        <span><i class="dot" style="background:var(--line-repeat);"></i>Repeat / Reopened</span>
+      </div>
+
+      <div class="chart-box-inner">
+        <div id="chartTooltip" class="chart-tooltip"></div>
+        <svg id="volumeSvg" class="chart-svg" viewBox="0 0 1000 260" preserveAspectRatio="none"></svg>
+      </div>
+
+      <div class="chart-summary-bar">
+        <span id="trendStatsText">Calculating 30-day trend...</span>
+        <span id="trendSurgePill" class="pill pill-red">7-Day Surge Check</span>
+      </div>
+    </section>
+
+    <!-- 5. UPGRADED MULTI-MODE AI INTELLIGENCE HUB -->
+    <section class="box ai-box">
+      <div class="box-head">
+        <h2>AI Grievance Intelligence Hub — 3 Interactive AI Modes</h2>
+        <span class="pill pill-green">PII Auto-Redacted • Advisory Only • Zero Automated Penalties</span>
+      </div>
+
+      <!-- AI MODE SWITCHER -->
+      <div class="ai-mode-bar" role="tablist">
+        <button type="button" class="ai-mode-btn active" data-aimode="triage">Mode 1: Citizen Triage &amp; Duplicate AI</button>
+        <button type="button" class="ai-mode-btn" data-aimode="directive">Mode 2: Officer Action Brief Generator</button>
+        <button type="button" class="ai-mode-btn" data-aimode="analyst">Mode 3: AI Area Analyst Chat</button>
+      </div>
+
+      <!-- =============================================================
+           AI MODE 1: CITIZEN TRIAGE, SEVERITY, SIMILARITY & AUDIT
+           ============================================================= -->
+      <div id="aiPane-triage" class="ai-pane active">
+        <div class="ai-grid">
+          <div>
+            <div class="sample-pills">
+              <button type="button" class="btn-outline ai-sample" data-s="water">Water Leakage (Hinglish)</button>
+              <button type="button" class="btn-outline ai-sample" data-s="power">Power Cut (English)</button>
+              <button type="button" class="btn-outline ai-sample" data-s="ration">Ration e-POS (Hindi)</button>
+              <button type="button" class="btn-outline ai-sample" data-s="road">Road Potholes (Hinglish)</button>
+            </div>
+
+            <form id="aiComplaintForm">
+              <div class="form-row-2">
+                <div class="field-group">
+                  <label for="cmpPlace">Custom Location / Nagar / Colony</label>
+                  <input
+                    type="text"
+                    id="cmpPlace"
+                    class="field-input"
+                    value="Kolar Road, Bhopal"
+                    placeholder="e.g. Sector A Mandideep, Morar Gwalior, MP Nagar..."
+                    required
+                  />
+                </div>
+                <div class="field-group">
+                  <label for="cmpCategoryHint">Department Routing</label>
+                  <select id="cmpCategoryHint" class="field-select">
+                    <option value="AUTO">AI Auto-Detect from Complaint Text</option>
+                    <option value="PHE (Water Supply & Pipelines)">PHE (Water Supply &amp; Pipelines)</option>
+                    <option value="MPMKVVCL (Power & Transformers)">MPMKVVCL (Power &amp; Transformers)</option>
+                    <option value="Urban Administration (Drains & Waste)">Urban Administration (Drains &amp; Waste)</option>
+                    <option value="Food & Civil Supplies (PDS Ration)">Food &amp; Civil Supplies (PDS Ration)</option>
+                    <option value="PWD (Roads & Utility Digging)">PWD (Roads &amp; Utility Digging)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="cmpText">Citizen Grievance Text (Hindi, Hinglish, or English)</label>
+                <textarea
+                  id="cmpText"
+                  class="field-textarea"
+                  rows="4"
+                  placeholder="Describe the recurring issue in your area (phone/Aadhaar numbers are auto-redacted)..."
+                  required
+                >Hamare area mein 5 din se nal mein ganda aur kam pressure ka paani aa raha hai, school ke paas pipeline toot gayi hai. Pichli complaint bina fix kiye close kar di. Call 9826011223.</textarea>
+              </div>
+
+              <div class="consent-row">
+                <label style="display:flex; gap:7px; align-items:center; cursor:pointer;">
+                  <input type="checkbox" id="voiceConsent" />
+                  <span>Consented Voice Dictation (Hindi/English Speech-to-Text)</span>
+                </label>
+                <button type="button" id="btnVoiceMic" class="btn-outline" disabled>🎙️ Dictate</button>
+              </div>
+
+              <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+                <button type="submit" class="btn-primary">Run AI Triage &amp; Sync Control Room</button>
+                <label style="font-size:0.79rem; color:var(--sub); display:flex; align-items:center; gap:6px; cursor:pointer; font-weight:600;">
+                  <input type="checkbox" id="syncMapOnSubmit" checked />
+                  <span>Focus map on this location</span>
+                </label>
+              </div>
+            </form>
+          </div>
+
+          <div class="ai-result-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+              <strong style="font-size:0.95rem;">AI Control Room Diagnosis</strong>
+              <span id="aiTicketBadge" class="pill pill-slate">Ready to analyze</span>
+            </div>
+
+            <div id="aiPlaceholder" style="color:var(--muted); font-size:0.84rem; padding:10px 0;">
+              Enter any location and complaint on the left, then click <b>Run AI Triage</b>. The engine computes urgency score, checks char n-gram duplicate similarity, masks PII, identifies the root cause, and updates the charts live.
+            </div>
+
+            <div id="aiLiveOutput" class="hidden" style="display:flex; flex-direction:column; gap:9px;">
+              <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+                <span class="pill pill-slate" id="aiDeptBadge">--</span>
+                <span class="pill pill-amber" id="aiSeverityBadge">--</span>
+                <span class="pill pill-red" id="aiRepeatBadge">--</span>
+                <span class="pill pill-green" id="aiPiiBadge">--</span>
+              </div>
+
+              <div>
+                <small style="color:var(--muted); font-weight:700; text-transform:uppercase; font-size:0.69rem;">Privacy-Safe De-identified Text</small>
+                <div class="code-box" id="aiSafeText"></div>
+              </div>
+
+              <div id="aiEntitiesLine" style="font-size:0.77rem; color:var(--sub);"></div>
+              <div class="root-box" id="aiRootBox"></div>
+              <div class="sol-box" id="aiSolBox"></div>
+
+              <div>
+                <small style="color:var(--muted); font-weight:700; text-transform:uppercase; font-size:0.69rem;">Near-Duplicate Cosine Similarity Check</small>
+                <div id="aiSimList"></div>
+              </div>
+
+              <details>
+                <summary>Inspect Explainable AI Audit Record (JSON)</summary>
+                <div class="code-box" id="aiAuditPre"></div>
+              </details>
+            </div>
+
+            <div style="border-top:1px solid var(--divider); padding-top:10px; margin-top:auto;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <strong style="font-size:0.83rem;">Session Complaints Feed</strong>
+                <span class="box-sub" id="filedCountLabel">0 filed this session</span>
+              </div>
+              <div id="complaintFeed" class="feed-list">
+                <div class="box-sub" style="padding:6px 0;">No custom complaints submitted yet.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- =============================================================
+           AI MODE 2: OFFICER PREVENTIVE ACTION BRIEF GENERATOR
+           ============================================================= -->
+      <div id="aiPane-directive" class="ai-pane">
+        <p class="box-sub" style="margin-bottom:12px;">
+          Generate a structured, non-punitive <b>Preventive Action Brief</b> for field officers based on the active searched Nagar and department data.
+        </p>
+
+        <div class="directive-controls">
+          <div class="field-group" style="margin-bottom:0;">
+            <label for="dirDeptSelect">Target Line Department</label>
+            <select id="dirDeptSelect" class="field-select">
+              <option value="TOP">Highest Repeat-Rate Department (Auto)</option>
+              <option value="PHE (Water Supply & Pipelines)">PHE (Water Supply &amp; Pipelines)</option>
+              <option value="MPMKVVCL (Power & Transformers)">MPMKVVCL (Power &amp; Transformers)</option>
+              <option value="Urban Administration (Drains & Waste)">Urban Administration (Drains &amp; Waste)</option>
+              <option value="Food & Civil Supplies (PDS Ration)">Food &amp; Civil Supplies (PDS Ration)</option>
+              <option value="PWD (Roads & Utility Digging)">PWD (Roads &amp; Utility Digging)</option>
+            </select>
+          </div>
+          <div class="field-group" style="margin-bottom:0;">
+            <label for="dirLangSelect">Brief Language</label>
+            <select id="dirLangSelect" class="field-select">
+              <option value="en">Formal English</option>
+              <option value="hi">Bilingual Hinglish</option>
+            </select>
+          </div>
+          <button type="button" id="btnGenDirective" class="btn-primary">Generate Action Brief</button>
+          <button type="button" id="btnCopyDirective" class="btn-outline" style="padding:10px 14px;">Copy Brief</button>
+        </div>
+
+        <div id="directiveOutput" class="directive-paper">Click "Generate Action Brief" to build a preventive inspection order for the currently searched area.</div>
+      </div>
+
+      <!-- =============================================================
+           AI MODE 3: INTERACTIVE AI AREA ANALYST CHAT
+           ============================================================= -->
+      <div id="aiPane-analyst" class="ai-pane">
+        <div id="chatWindow" class="chat-window">
+          <div class="chat-msg chat-ai">
+            <strong>MP 181 AI Analyst:</strong> Ask me anything about the currently loaded area—top repeat department, 7-day surge risk, root causes, or a 7-day preventive plan.
+          </div>
+        </div>
+
+        <div class="chat-quick-row">
+          <button type="button" class="btn-outline chat-quick" data-q="Which department has the highest repeat rate here?">Highest repeat dept?</button>
+          <button type="button" class="btn-outline chat-quick" data-q="Is there a 7-day complaint surge in this area?">7-day surge risk?</button>
+          <button type="button" class="btn-outline chat-quick" data-q="Give me a preventive action plan for the top problem here.">Preventive plan</button>
+          <button type="button" class="btn-outline chat-quick" data-q="Summarize total complaints and repeat rate for this area.">Area summary</button>
+        </div>
+
+        <form id="chatForm" class="chat-form">
+          <input
+            type="text"
+            id="chatInput"
+            class="field-input"
+            placeholder="Ask AI Analyst about the searched area (e.g., why are water complaints repeating here?)..."
+            required
+          />
+          <button type="submit" class="btn-primary">Ask AI</button>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      MP CM Helpline 181 Root-Cause Intelligence Prototype • Built for PromptWars P1 • Advisory-Only Civic AI
+    </footer>
+  </div>
+
+  <div id="toastBox" class="toast hidden"></div>
+
+  <script>
+    (function () {
+      /* =====================================================================
+         1. MP CITY, NAGAR & DEPARTMENT KNOWLEDGE BASE
+         ===================================================================== */
+      const MP_CITY_DB = {
+        bhopal: {
+          name: "Bhopal, Madhya Pradesh, India",
+          tehsil: "Huzur Tehsil / BMC",
+          district: "Bhopal, Madhya Pradesh",
+          pin: "462001",
+          lat: 23.2599,
+          lon: 77.4126,
+          nagars: ["MP Nagar, Bhopal", "Kolar Road, Bhopal", "Arera Colony, Bhopal", "Bairagarh, Bhopal", "Govindpura, Bhopal", "Shahpura, Bhopal", "Ayodhya Nagar, Bhopal", "TT Nagar, Bhopal"]
+        },
+        mandideep: {
+          name: "Mandideep Industrial Area, Raisen / Bhopal, MP",
+          tehsil: "Goharganj / Mandideep Nagar Palika",
+          district: "Raisen (Bhopal Metro), MP",
+          pin: "462046",
+          lat: 23.0956,
+          lon: 77.5269,
+          nagars: ["Industrial Area Sector A, Mandideep", "Satlapur, Mandideep", "New Market, Mandideep", "Ward 5 Housing Board, Mandideep", "Indus Town, Mandideep", "Noorganj, Mandideep"]
+        },
+        indore: {
+          name: "Indore, Madhya Pradesh, India",
+          tehsil: "Indore Tehsil / IMC",
+          district: "Indore, Madhya Pradesh",
+          pin: "452001",
+          lat: 22.7196,
+          lon: 75.8577,
+          nagars: ["Vijay Nagar, Indore", "Palasia, Indore", "Bhawarkua, Indore", "Rajwada, Indore", "Rau, Indore", "Sudama Nagar, Indore", "LIG Colony, Indore", "Annapurna Nagar, Indore"]
+        },
+        gwalior: {
+          name: "Gwalior, Gird Tehsil, Madhya Pradesh, India",
+          tehsil: "Gird Tehsil / GMC",
+          district: "Gwalior, Madhya Pradesh",
+          pin: "474001",
+          lat: 26.2183,
+          lon: 78.1828,
+          nagars: ["Lashkar, Gwalior", "Morar, Gwalior", "Thatipur, Gwalior", "City Centre, Gwalior", "Maharaj Bada, Gwalior", "DD Nagar, Gwalior", "Hazira, Gwalior", "Gole Ka Mandir, Gwalior"]
+        },
+        jabalpur: {
+          name: "Jabalpur, Madhya Pradesh, India",
+          tehsil: "Jabalpur Tehsil / JMC",
+          district: "Jabalpur, Madhya Pradesh",
+          pin: "482001",
+          lat: 23.1815,
+          lon: 79.9864,
+          nagars: ["Civil Lines, Jabalpur", "Adhartal, Jabalpur", "Garha, Jabalpur", "Wright Town, Jabalpur", "Napier Town, Jabalpur", "Ranjhi, Jabalpur", "Vijay Nagar, Jabalpur"]
+        },
+        ujjain: {
+          name: "Ujjain, Madhya Pradesh, India",
+          tehsil: "Ujjain Tehsil / UMC",
+          district: "Ujjain, Madhya Pradesh",
+          pin: "456001",
+          lat: 23.1765,
+          lon: 75.7885,
+          nagars: ["Freeganj, Ujjain", "Mahakal Area, Ujjain", "Nanakheda, Ujjain", "Rishi Nagar, Ujjain", "Vasant Vihar, Ujjain", "Sethi Nagar, Ujjain", "Indira Nagar, Ujjain"]
+        },
+        rewa: {
+          name: "Rewa, Madhya Pradesh, India",
+          tehsil: "Huzur Tehsil / RMC",
+          district: "Rewa, Madhya Pradesh",
+          pin: "486001",
+          lat: 24.5362,
+          lon: 81.3037,
+          nagars: ["Civil Lines, Rewa", "Sirmour Chowk, Rewa", "Nehru Nagar, Rewa", "Boda Bag, Rewa", "Anantpur, Rewa", "University Road, Rewa"]
+        }
+      };
+
+      const DEPARTMENTS = [
+        {
+          name: "PHE (Water Supply & Pipelines)",
+          slaDays: 7,
+          keywords: ["water", "paani", "pani", "nal", "pipeline", "pipe", "tanker", "leak", "leakage", "pressure", "ganda", "mitti", "valve", "पानी", "पाइपलाइन", "नल", "सप्लाई"],
+          rootCause: "Aging distribution pipeline leakage & low overhead tank pressure — temporary tanker closures cause repeat complaints.",
+          solutions: [
+            "Conduct pressure & acoustic leak audit on the hotspot nagar's main feeder pipeline.",
+            "Flush distribution sub-mains and pass residual chlorine test before closing tickets.",
+            "Schedule fixed-route backup tankers until permanent valve repair is verified."
+          ]
+        },
+        {
+          name: "MPMKVVCL (Power & Transformers)",
+          slaDays: 7,
+          keywords: ["power", "bijli", "electricity", "transformer", "voltage", "feeder", "trip", "tripped", "fuse", "outage", "motor", "11kv", "बिजली", "ट्रांसफार्मर", "फॉल्ट", "वोल्टेज"],
+          rootCause: "Overloaded 11kV feeder & unbalanced transformer — replacing fuses without load balancing triggers recurring evening outages.",
+          solutions: [
+            "Run peak-hour (7 PM–10 PM) load balancing audit and shift overloaded phases.",
+            "Replace recurring fuse workarounds with scheduled transformer capacity augmentation.",
+            "Complete preventive jumper and insulator maintenance ahead of peak demand."
+          ]
+        },
+        {
+          name: "Urban Administration (Drains & Waste)",
+          slaDays: 10,
+          keywords: ["kachra", "garbage", "waste", "drain", "drainage", "nali", "silt", "choked", "safai", "smell", "van", "gaadi", "gali", "सफाई", "नाली", "कचरे", "जाम"],
+          rootCause: "Missed door-to-door garbage van routes & uncleaned drain siltation causing frequent street waterlogging.",
+          solutions: [
+            "Audit GPS route logs of waste collection vans and flag skipped lanes automatically.",
+            "Execute full ward/nagar preventive drain desilting instead of isolated spot clearing.",
+            "Mandate geo-tagged after-photos matching complaint coordinates before closure."
+          ]
+        },
+        {
+          name: "Food & Civil Supplies (PDS Ration)",
+          slaDays: 15,
+          keywords: ["ration", "pds", "pos", "e-pos", "biometric", "fingerprint", "wheat", "stock", "dealer", "dukan", "quota", "राशन", "बायोमेट्रिक", "दुकान", "मशीन"],
+          rootCause: "e-POS biometric authentication failures & delayed monthly portal stock sync forcing repeat citizen visits.",
+          solutions: [
+            "Enable OTP / iris fallback authentication at high-failure Fair Price Shops.",
+            "Run automated stock-sync verification 48 hours before monthly distribution opens.",
+            "Publish verified shop opening schedules via SMS and ward notices."
+          ]
+        },
+        {
+          name: "PWD (Roads & Utility Digging)",
+          slaDays: 15,
+          keywords: ["road", "pothole", "potholes", "gaddhe", "waterlogging", "patch", "patchwork", "trench", "cable", "khod", "kichad", "सड़क", "गड्ढे", "खुदाई", "मरम्मत"],
+          rootCause: "Uncoordinated utility trench cutting & weak temporary patchwork washing away within days.",
+          solutions: [
+            "Mandate joint utility-PWD restoration sign-off after underground cable or pipe digging.",
+            "Upgrade recurring pothole stretches to full sub-base resurfacing with slope correction.",
+            "Clear roadside storm-water inlets alongside repairs to stop rapid surface erosion."
+          ]
+        }
+      ];
+
+      // Reference historical corpus for real char n-gram cosine similarity matching
+      const HISTORICAL_CORPUS = [
+        { id: "MP181-8841", dept: "PHE (Water Supply & Pipelines)", status: "Reopened", text: "Ward mein 5 din se nal mein ganda aur kam pressure ka paani aa raha hai, pipeline leak hai." },
+        { id: "MP181-8792", dept: "PHE (Water Supply & Pipelines)", status: "Closed - Unsatisfied", text: "No drinking water supply for 4 days, feeder valve leaks daily and tanker did not arrive." },
+        { id: "MP181-8720", dept: "MPMKVVCL (Power & Transformers)", status: "Reopened", text: "Every evening 7 PM to 10 PM transformer trips 3-4 times and voltage drops badly after fuse change." },
+        { id: "MP181-8655", dept: "Food & Civil Supplies (PDS Ration)", status: "Reopened", text: "राशन की दुकान पर बायोमेट्रिक मशीन काम नहीं कर रही है और पूरा गेहूं-चावल नहीं मिल रहा, तीन बार शिकायत की।" },
+        { id: "MP181-8604", dept: "Urban Administration (Drains & Waste)", status: "Closed - Unsatisfied", text: "Kachra gaadi 1 hafte se nahi aayi aur nali jam hone se ganda paani road par beh raha hai." },
+        { id: "MP181-8539", dept: "PWD (Roads & Utility Digging)", status: "Reopened", text: "Main road par cable khudai ke baad bade gaddhe ho gaye hain, patchwork 3 din mein ukhad gaya." }
+      ];
+
+      const AI_SAMPLES = {
+        water: "Hamare nagar mein 5 din se nal mein ganda aur kam pressure ka paani aa raha hai, school ke paas pipeline toot gayi hai. Pichli complaint bina fix kiye close kar di. Call 9826011223.",
+        power: "Every evening between 7 PM and 10 PM transformer trips 3-4 times and voltage drops badly near hospital road. Previous ticket closed after fuse change. Email: citizen.mp@gmail.com",
+        ration: "राशन की दुकान पर बायोमेट्रिक मशीन काम नहीं कर रही है और पूरा गेहूं-चावल नहीं मिल रहा। मेरा आधार 4521 8890 1234 है, तीन बार शिकायत कर चुके हैं।",
+        road: "Main road par cable bichhane ke baad khudai karke chhod di, bade gaddhe ho gaye hain aur roz accident ho raha hai. Doosri baar 181 par complaint daal rahe hain."
+      };
+
+      /* =====================================================================
+         2. STATE & CORE UTILITIES
+         ===================================================================== */
+      const state = {
+        currentLoc: null,
+        currentData: null,
+        mapStyle: "street",
+        filedComplaints: []
+      };
+
+      function esc(s) {
+        return String(s ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function hashSeed(str) {
+        let h = 2166136261;
+        const clean = String(str || "").toLowerCase().trim();
+        for (let i = 0; i < clean.length; i++) {
+          h ^= clean.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return h >>> 0;
+      }
+
+      function makeRng(seed) {
+        let s = seed || 123456;
+        return function () {
+          s = (Math.imul(1664525, s) + 1013904223) >>> 0;
+          return s / 4294967296;
+        };
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toastBox");
+        el.textContent = msg;
+        el.classList.remove("hidden");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.add("hidden"), 3400);
+      }
+
+      /* =====================================================================
+         3. LIVE GEO SEARCH ENGINE
+         ===================================================================== */
+      function findCityKey(text) {
+        const low = text.toLowerCase();
+        return Object.keys(MP_CITY_DB).find((k) => low.includes(k)) || null;
+      }
+
+      async function searchGeoLocation(query) {
+        const cleanQ = query.trim();
+        const statusEl = document.getElementById("searchStatus");
+        statusEl.textContent = `Searching "${cleanQ}" + Nagars...`;
+
+        const cityKey = findCityKey(cleanQ);
+        const curated = cityKey ? MP_CITY_DB[cityKey] : null;
+
+        try {
+          const url = `https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&limit=5&countrycodes=in&q=${encodeURIComponent(cleanQ + ", Madhya Pradesh, India")}`;
+          const res = await fetch(url, { headers: { Accept: "application/json" } });
+          if (res.ok) {
+            const results = await res.json();
+            if (results && results.length > 0) {
+              const top = results[0];
+              const addr = top.address || {};
+              const lat = parseFloat(top.lat);
+              const lon = parseFloat(top.lon);
+
+              const nagarName = addr.suburb || addr.neighbourhood || addr.residential || addr.town || addr.city || cleanQ.split(",")[0].trim();
+              const tehsil = addr.county || addr.city_district || (curated ? curated.tehsil : `${cleanQ.split(",")[0]} Nagar Palika`);
+              const district = addr.state_district || addr.city || (curated ? curated.district : "Madhya Pradesh");
+              const pin = addr.postcode || (curated ? curated.pin : "462001");
+
+              const discoveredNagars = [];
+              results.forEach((r) => {
+                const a = r.address || {};
+                const sub = a.suburb || a.neighbourhood || a.village || a.town || a.road;
+                const cityPart = a.city || a.state_district || cleanQ.split(",")[0].trim();
+                if (sub && sub.toLowerCase() !== cityPart.toLowerCase()) {
+                  const full = `${sub}, ${cityPart}`;
+                  if (!discoveredNagars.includes(full)) discoveredNagars.push(full);
+                }
+              });
+
+              const nagarsList = curated
+                ? [...new Set([...discoveredNagars, ...curated.nagars])].slice(0, 9)
+                : (discoveredNagars.length
+                    ? discoveredNagars
+                    : [
+                        `Civil Lines, ${cleanQ.split(",")[0]}`,
+                        `Subhash Nagar, ${cleanQ.split(",")[0]}`,
+                        `Gandhi Nagar, ${cleanQ.split(",")[0]}`,
+                        `New Market, ${cleanQ.split(",")[0]}`,
+                        `Ward 12 Main Area, ${cleanQ.split(",")[0]}`
+                      ]);
+
+              statusEl.textContent = `Live Match Found • ${cleanQ}`;
+              return {
+                shortName: cleanQ,
+                nagarName,
+                tehsil,
+                district: district.includes("Madhya Pradesh") ? district : `${district}, MP`,
+                pin,
+                displayName: top.display_name,
+                lat,
+                lon,
+                nagars: nagarsList
+              };
+            }
+          }
+        } catch (err) {
+          // Fallback below
+        }
+
+        if (curated) {
+          statusEl.textContent = `Verified MP Profile • ${cleanQ}`;
+          return {
+            shortName: cleanQ,
+            nagarName: cleanQ.split(",")[0].trim(),
+            tehsil: curated.tehsil,
+            district: curated.district,
+            pin: curated.pin,
+            displayName: curated.name,
+            lat: curated.lat,
+            lon: curated.lon,
+            nagars: curated.nagars
+          };
+        }
+
+        const baseName = cleanQ.split(",")[0].trim();
+        const rng = makeRng(hashSeed(cleanQ));
+        statusEl.textContent = `Area Profile Loaded • ${cleanQ}`;
+        return {
+          shortName: cleanQ,
+          nagarName: baseName,
+          tehsil: `${baseName} Nagar Palika / Tehsil`,
+          district: `${baseName}, Madhya Pradesh`,
+          pin: `46${Math.floor(1000 + rng() * 8999)}`,
+          displayName: `${cleanQ}, Madhya Pradesh, India`,
+          lat: Number((22.7 + rng() * 1.6).toFixed(4)),
+          lon: Number((75.8 + rng() * 3.8).toFixed(4)),
+          nagars: [
+            `Civil Lines, ${baseName}`,
+            `Shastri Nagar, ${baseName}`,
+            `Indira Nagar, ${baseName}`,
+            `Main Market, ${baseName}`,
+            `Housing Board Colony, ${baseName}`
+          ]
+        };
+      }
+
+      /* =====================================================================
+         4. BUILD AREA ANALYTICS
+         ===================================================================== */
+      function buildAreaData(placeShortName) {
+        const cleanKey = placeShortName.toLowerCase().split(",")[0].trim();
+        const rng = makeRng(hashSeed(placeShortName));
+        const today = new Date();
+        const daily = [];
+        const baseDaily = 12 + Math.floor(rng() * 14);
+        const hasRecentWave = rng() > 0.35;
+
+        const userLocal = state.filedComplaints.filter((c) => {
+          const p = c.place.toLowerCase();
+          return p.includes(cleanKey) || cleanKey.includes(p.split(",")[0].trim());
+        });
+
+        let total30 = 0;
+        let repeat30 = 0;
+
+        for (let i = 29; i >= 0; i--) {
+          const d = new Date(today.getTime() - i * 86400000);
+          const label = d.toLocaleDateString("en-IN", { day: "2-digit", month: "short" });
+
+          const surgeBoost = hasRecentWave && i < 7 ? Math.floor(rng() * 10) + 5 : 0;
+          const todayUserAdds = i === 0 ? userLocal.length : 0;
+          const todayUserRep = i === 0 ? userLocal.filter((c) => c.isRepeat).length : 0;
+
+          const total = Math.max(6, baseDaily + Math.floor((rng() - 0.45) * 9) + surgeBoost) + todayUserAdds;
+          const repRatio = 0.28 + rng() * 0.24 + (hasRecentWave && i < 7 ? 0.14 : 0);
+          const repeat = Math.min(total - 1, Math.max(2, Math.round(total * repRatio) + todayUserRep));
+
+          total30 += total;
+          repeat30 += repeat;
+          daily.push({ label, total, repeat });
+        }
+
+        const rawWeights = DEPARTMENTS.map(() => 0.55 + rng() * 1.35);
+        const wSum = rawWeights.reduce((a, b) => a + b, 0);
+
+        const depts = DEPARTMENTS.map((dept, idx) => {
+          const userDeptAdds = userLocal.filter((c) => c.dept === dept.name).length;
+          const count = Math.max(8, Math.round((rawWeights[idx] / wSum) * (total30 - userLocal.length))) + userDeptAdds;
+          const sharePct = Number(((count / total30) * 100).toFixed(1));
+          const repeatPct = Math.min(96, Math.round(28 + rng() * 44) + (userDeptAdds * 2));
+          const reopenedPct = Math.max(12, Math.round(repeatPct - 6 + (rng() * 14 - 7)));
+          return {
+            name: dept.name,
+            rootCause: dept.rootCause,
+            solutions: dept.solutions,
+            solution: dept.solutions[0],
+            slaDays: dept.slaDays,
+            count,
+            sharePct,
+            repeatPct,
+            reopenedPct
+          };
+        }).sort((a, b) => b.repeatPct - a.repeatPct);
+
+        const last7 = daily.slice(-7).reduce((s, d) => s + d.repeat, 0);
+        const prev7 = daily.slice(-14, -7).reduce((s, d) => s + d.repeat, 0);
+        const surgePct = Math.round(((last7 - prev7) / Math.max(prev7, 1)) * 100);
+
+        return {
+          total30,
+          repeat30,
+          repeatRate: Number(((repeat30 / total30) * 100).toFixed(1)),
+          last7Repeat: last7,
+          surgePct,
+          daily,
+          depts
+        };
+      }
+
+      /* =====================================================================
+         5. RENDER MAP, NAGAR DETAILS & CHARTS
+         ===================================================================== */
+      function applyMapIframe(loc, styleMode) {
+        const frame = document.getElementById("liveMapFrame");
+        const label = document.getElementById("mapStyleLabel");
+        const q = encodeURIComponent(`${loc.lat},${loc.lon}`);
+
+        if (styleMode === "satellite") {
+          frame.classList.remove("dark-filter");
+          frame.src = `https://maps.google.com/maps?q=${q}&t=k&z=14&ie=UTF8&iwloc=&output=embed`;
+          label.textContent = "Mode: Satellite Imagery";
+        } else if (styleMode === "hybrid") {
+          frame.classList.remove("dark-filter");
+          frame.src = `https://maps.google.com/maps?q=${q}&t=h&z=14&ie=UTF8&iwloc=&output=embed`;
+          label.textContent = "Mode: Satellite + Nagar Labels";
+        } else if (styleMode === "dark") {
+          const dLat = 0.045, dLon = 0.075;
+          const bbox = `${(loc.lon - dLon).toFixed(4)},${(loc.lat - dLat).toFixed(4)},${(loc.lon + dLon).toFixed(4)},${(loc.lat + dLat).toFixed(4)}`;
+          frame.classList.add("dark-filter");
+          frame.src = `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${loc.lat},${loc.lon}`;
+          label.textContent = "Mode: Dark Map";
+        } else {
+          const dLat = 0.045, dLon = 0.075;
+          const bbox = `${(loc.lon - dLon).toFixed(4)},${(loc.lat - dLat).toFixed(4)},${(loc.lon + dLon).toFixed(4)},${(loc.lat + dLat).toFixed(4)}`;
+          frame.classList.remove("dark-filter");
+          frame.src = `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${loc.lat},${loc.lon}`;
+          label.textContent = "Mode: Street Map";
+        }
+      }
+
+      function renderNagarDetails(loc) {
+        const shortTitle = loc.shortName.split(",")[0].trim();
+        document.getElementById("nagarPanelTitle").textContent = `Area Details & Nagars — ${shortTitle}`;
+        document.getElementById("activeNagarBadge").textContent = `Active Nagar: ${loc.nagarName}`;
+        document.getElementById("detNagar").textContent = loc.nagarName;
+        document.getElementById("detTehsil").textContent = loc.tehsil;
+        document.getElementById("detDistrict").textContent = loc.district;
+        document.getElementById("detPin").textContent = `${loc.pin} • ${loc.lat.toFixed(3)}, ${loc.lon.toFixed(3)}`;
+        document.getElementById("cmpPlace").value = loc.shortName;
+
+        const container = document.getElementById("nagarChipsContainer");
+        container.innerHTML = loc.nagars.map((n) => {
+          const isAct = n.toLowerCase() === loc.shortName.toLowerCase() ? "active" : "";
+          return `<button type="button" class="nagar-chip ${isAct}" data-nagar="${esc(n)}">${esc(n)}</button>`;
+        }).join("");
+
+        container.querySelectorAll(".nagar-chip").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            document.getElementById("areaQuery").value = btn.dataset.nagar;
+            loadArea(btn.dataset.nagar);
+          });
+        });
+      }
+
+      function renderBox1(loc, data) {
+        const shortTitle = loc.shortName.split(",")[0].trim();
+        document.getElementById("mapTitle").textContent = `Area Hotspot Map — ${shortTitle}`;
+        document.getElementById("coordLabel").textContent = `${loc.lat.toFixed(4)}° N, ${loc.lon.toFixed(4)}° E`;
+        document.getElementById("resolvedPlaceName").textContent = `Location: ${loc.displayName}`;
+
+        applyMapIframe(loc, state.mapStyle);
+
+        document.getElementById("areaTotalCount").textContent = data.total30;
+        document.getElementById("areaRepeatRate").textContent = `${data.repeatRate}%`;
+        document.getElementById("areaTopShare").textContent = `${data.depts[0].sharePct}%`;
+
+        const newsQ = encodeURIComponent(`${shortTitle} Madhya Pradesh CM Helpline 181 civic grievance water power road`);
+        document.getElementById("googleNewsLink").href = `https://www.google.com/search?q=${newsQ}&tbm=nws`;
+      }
+
+      function renderBox2(loc, data) {
+        const shortTitle = loc.shortName.split(",")[0].trim();
+        document.getElementById("deptTitle").textContent = `Repeat vs Reopened by Dept — ${shortTitle}`;
+
+        document.getElementById("deptBarsList").innerHTML = data.depts.map((d) => `
+          <div class="dept-item">
+            <div class="dept-top">
+              <strong>${esc(d.name)}</strong>
+              <span>${d.count} tickets (${d.sharePct}% share)</span>
+            </div>
+            <div class="bar-row">
+              <div class="bar-track"><div class="bar-fill-slate" style="width:${d.repeatPct}%"></div></div>
+              <div class="bar-val">${d.repeatPct}%</div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-track"><div class="bar-fill-amber" style="width:${d.reopenedPct}%"></div></div>
+              <div class="bar-val">${d.reopenedPct}%</div>
+            </div>
+          </div>
+        `).join("");
+
+        const top = data.depts[0];
+        document.getElementById("areaSolutionTip").innerHTML =
+          `<strong>Top Priority Fix (${esc(top.name)}):</strong> ${esc(top.solution)}`;
+      }
+
+      function renderBox3(loc, data) {
+        const shortTitle = loc.shortName.split(",")[0].trim();
+        document.getElementById("trendAreaLabel").textContent = shortTitle;
+
+        const svg = document.getElementById("volumeSvg");
+        const tooltip = document.getElementById("chartTooltip");
+        const daily = data.daily;
+
+        const W = 1000, H = 260;
+        const padL = 46, padR = 20, padT = 18, padB = 34;
+        const plotW = W - padL - padR;
+        const plotH = H - padT - padB;
+
+        const maxVal = Math.max(...daily.map((d) => d.total), 10);
+        const yMax = Math.ceil(maxVal / 5) * 5;
+
+        const xOf = (idx) => padL + (idx / (daily.length - 1)) * plotW;
+        const yOf = (val) => padT + plotH - (val / yMax) * plotH;
+
+        let svgHtml = "";
+        for (let step = 0; step <= 4; step++) {
+          const val = Math.round((yMax / 4) * step);
+          const y = yOf(val);
+          svgHtml += `
+            <line class="svg-grid" x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" />
+            <text class="svg-label" x="${padL - 8}" y="${y + 4}" text-anchor="end">${val}</text>
+          `;
+        }
+
+        const totalPts = daily.map((d, i) => `${xOf(i).toFixed(1)},${yOf(d.total).toFixed(1)}`);
+        const repeatPts = daily.map((d, i) => `${xOf(i).toFixed(1)},${yOf(d.repeat).toFixed(1)}`);
+        const totArea = `M ${xOf(0)},${padT + plotH} L ${totalPts.join(" L ")} L ${xOf(daily.length - 1)},${padT + plotH} Z`;
+        const repArea = `M ${xOf(0)},${padT + plotH} L ${repeatPts.join(" L ")} L ${xOf(daily.length - 1)},${padT + plotH} Z`;
+
+        svgHtml += `
+          <path d="${totArea}" fill="var(--line-total)" fill-opacity="0.10" />
+          <path d="${repArea}" fill="var(--line-repeat)" fill-opacity="0.14" />
+          <polyline class="svg-line-tot" points="${totalPts.join(" ")}" />
+          <polyline class="svg-line-rep" points="${repeatPts.join(" ")}" />
+        `;
+
+        daily.forEach((d, i) => {
+          const cx = xOf(i);
+          svgHtml += `
+            <circle class="svg-dot-tot" cx="${cx}" cy="${yOf(d.total)}" r="3.4" />
+            <circle class="svg-dot-rep" cx="${cx}" cy="${yOf(d.repeat)}" r="3.4" />
+          `;
+          if (i % 5 === 0 || i === daily.length - 1) {
+            svgHtml += `<text class="svg-label" x="${cx}" y="${H - 10}" text-anchor="middle">${d.label}</text>`;
+          }
+          const colW = plotW / daily.length;
+          svgHtml += `<rect class="hover-col" data-idx="${i}" x="${cx - colW / 2}" y="${padT}" width="${colW}" height="${plotH}" fill="transparent" style="cursor:crosshair;" />`;
+        });
+
+        svg.innerHTML = svgHtml;
+
+        svg.querySelectorAll(".hover-col").forEach((rect) => {
+          rect.addEventListener("mouseenter", () => {
+            const d = daily[Number(rect.dataset.idx)];
+            const pct = Math.round((d.repeat / d.total) * 100);
+            tooltip.innerHTML =
+              `<strong>${d.label} (${esc(shortTitle)})</strong><br/>` +
+              `<span style="color:var(--line-total); font-weight:700;">● Total: ${d.total}</span> &nbsp;|&nbsp; ` +
+              `<span style="color:var(--line-repeat); font-weight:700;">● Repeat: ${d.repeat} (${pct}%)</span>`;
+            tooltip.style.display = "block";
+          });
+          rect.addEventListener("mousemove", (e) => {
+            const boxRect = svg.parentElement.getBoundingClientRect();
+            const leftPos = Math.min(boxRect.width - 210, Math.max(10, e.clientX - boxRect.left + 12));
+            tooltip.style.left = `${leftPos}px`;
+            tooltip.style.top = `${Math.max(8, e.clientY - boxRect.top - 48)}px`;
+          });
+          rect.addEventListener("mouseleave", () => { tooltip.style.display = "none"; });
+        });
+
+        document.getElementById("trendStatsText").textContent =
+          `30-Day Total: ${data.total30} grievances | Repeat/Reopened: ${data.repeat30} (${data.repeatRate}%) | Last 7 Days Repeat: ${data.last7Repeat}`;
+
+        const pill = document.getElementById("trendSurgePill");
+        if (data.surgePct >= 20) {
+          pill.className = "pill pill-red";
+          pill.textContent = `7-Day Repeat Surge: +${data.surgePct}% vs Prior Week`;
+        } else {
+          pill.className = "pill pill-green";
+          pill.textContent = `7-Day Trend Stable (${data.surgePct >= 0 ? "+" : ""}${data.surgePct}%)`;
+        }
+      }
+
+      async function loadArea(placeQuery) {
+        const loc = await searchGeoLocation(placeQuery);
+        state.currentLoc = loc;
+        const data = buildAreaData(loc.shortName);
+        state.currentData = data;
+        renderNagarDetails(loc);
+        renderBox1(loc, data);
+        renderBox2(loc, data);
+        renderBox3(loc, data);
+        generateOfficerDirective();
+      }
+
+      /* =====================================================================
+         6. ADVANCED CLIENT-SIDE AI ENGINE (PII, N-GRAM SIM, SEVERITY, ENTITIES)
+         ===================================================================== */
+      function redactPII(text) {
+        let clean = String(text || "");
+        const types = [];
+        if (/\b\d{4}[\s-]?\d{4}[\s-]?\d{4}\b/.test(clean)) {
+          clean = clean.replace(/\b\d{4}[\s-]?\d{4}[\s-]?\d{4}\b/g, "[REDACTED_ID]");
+          types.push("Aadhaar/ID");
+        }
+        if (/(?:\+91[\s-]?)?\b[6-9]\d{9}\b/.test(clean)) {
+          clean = clean.replace(/(?:\+91[\s-]?)?\b[6-9]\d{9}\b/g, "[REDACTED_PHONE]");
+          types.push("Phone");
+        }
+        if (/\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/.test(clean)) {
+          clean = clean.replace(/\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/g, "[REDACTED_EMAIL]");
+          types.push("Email");
+        }
+        return { clean, types };
+      }
+
+      function buildNgrams(text) {
+        const s = " " + String(text || "").toLowerCase().replace(/\s+/g, " ").trim() + " ";
+        const map = new Map();
+        for (let i = 0; i <= s.length - 3; i++) {
+          const g = s.slice(i, i + 3);
+          map.set(g, (map.get(g) || 0) + 1);
+        }
+        let sq = 0;
+        map.forEach((v) => (sq += v * v));
+        return { map, norm: Math.sqrt(sq) || 1 };
+      }
+
+      function cosineSimilarity(vecA, vecB) {
+        let dot = 0;
+        vecA.map.forEach((v, k) => {
+          const v2 = vecB.map.get(k);
+          if (v2) dot += v * v2;
+        });
+        return dot / (vecA.norm * vecB.norm);
+      }
+
+      function extractEntities(text) {
+        const durationMatch = text.match(/\b\d+\s*(?:din|day|days|hafte|week|weeks|mahine|month|months|ghante|hours)\b/i);
+        const sensitiveSite = text.match(/\b(?:school|hospital|clinic|ambulance|anganwadi|mandir|market|highway|स्कूल|अस्पताल)\b/i);
+        const repeatCue = text.match(/\b(?:repeat|pichli|baar|dobara|again|previous|reopened|closed|तीन बार|दोबारा|तीसरी)\b/i);
+        return {
+          duration: durationMatch ? durationMatch[0] : "Not specified",
+          sensitiveSite: sensitiveSite ? sensitiveSite[0] : "General residential",
+          repeatCue: repeatCue ? repeatCue[0] : "None"
+        };
+      }
+
+      function computeSeverity(text, isRepeat, entities) {
+        let score = 45;
+        if (isRepeat) score += 22;
+        if (entities.sensitiveSite !== "General residential") score += 16;
+        if (entities.duration !== "Not specified") score += 10;
+        if (/ganda|accident|contaminated|shock|spark|fire|overflow|गंदा|दुर्घटना/i.test(text)) score += 12;
+        score = Math.min(98, score);
+
+        const level = score >= 80 ? "CRITICAL" : score >= 62 ? "HIGH" : "MODERATE";
+        return { score, level };
+      }
+
+      function detectDepartmentAI(text, manualHint) {
+        if (manualHint && manualHint !== "AUTO") {
+          const found = DEPARTMENTS.find((d) => d.name === manualHint);
+          if (found) return { deptObj: found, confidence: 96, signals: ["manual override"] };
+        }
+        const lower = text.toLowerCase();
+        let best = DEPARTMENTS[0];
+        let bestHits = [];
+
+        DEPARTMENTS.forEach((d) => {
+          const hits = d.keywords.filter((kw) => lower.includes(kw));
+          if (hits.length > bestHits.length) {
+            bestHits = hits;
+            best = d;
+          }
+        });
+
+        const confidence = bestHits.length > 0 ? Math.min(98, 62 + bestHits.length * 10) : 55;
+        return { deptObj: best, confidence, signals: bestHits.slice(0, 5) };
+      }
+
+      function findSimilarTickets(cleanText) {
+        const qVec = buildNgrams(cleanText);
+        const pool = [
+          ...state.filedComplaints.map((c) => ({ id: c.ticketId, dept: c.dept, status: c.isRepeat ? "Reopened" : "Open", text: c.safeText })),
+          ...HISTORICAL_CORPUS
+        ];
+
+        return pool
+          .map((item) => ({
+            ...item,
+            simPct: Math.round(cosineSimilarity(qVec, buildNgrams(item.text)) * 100)
+          }))
+          .filter((x) => x.simPct >= 18)
+          .sort((a, b) => b.simPct - a.simPct)
+          .slice(0, 3);
+      }
+
+      function renderComplaintFeed() {
+        const feed = document.getElementById("complaintFeed");
+        document.getElementById("filedCountLabel").textContent = `${state.filedComplaints.length} filed this session`;
+
+        if (!state.filedComplaints.length) {
+          feed.innerHTML = `<div class="box-sub" style="padding:6px 0;">No custom complaints submitted yet.</div>`;
+          return;
+        }
+
+        feed.innerHTML = state.filedComplaints.map((c) => `
+          <div class="feed-item">
+            <div class="feed-top">
+              <strong>${esc(c.ticketId)} • ${esc(c.place)}</strong>
+              <span class="pill ${c.severity.level === 'CRITICAL' ? 'pill-red' : 'pill-amber'}">${c.severity.level} (${c.severity.score})</span>
+            </div>
+            <div style="color:var(--line-total); font-size:0.75rem; font-weight:700; margin-bottom:3px;">${esc(c.dept)}</div>
+            <div style="color:var(--sub);">${esc(c.safeText)}</div>
+          </div>
+        `).join("");
+      }
+
+      async function handleAIComplaintSubmit(e) {
+        e.preventDefault();
+        const place = document.getElementById("cmpPlace").value.trim();
+        const rawText = document.getElementById("cmpText").value.trim();
+        const hint = document.getElementById("cmpCategoryHint").value;
+        const syncMap = document.getElementById("syncMapOnSubmit").checked;
+        if (!place || !rawText) return;
+
+        const { clean, types } = redactPII(rawText);
+        const { deptObj, confidence, signals } = detectDepartmentAI(clean, hint);
+        const entities = extractEntities(rawText);
+        const similar = findSimilarTickets(clean);
+        const highSimDup = similar.some((s) => s.simPct >= 42);
+        const isRepeat = highSimDup || entities.repeatCue !== "None";
+        const severity = computeSeverity(rawText, isRepeat, entities);
+
+        const ticketId = `MP181-AI-${1001 + state.filedComplaints.length}`;
+        const auditRecord = {
+          audit_id: hashSeed(`${Date.now()}-${clean}`).toString(16).toUpperCase(),
+          ticket_id: ticketId,
+          location: place,
+          predicted_department: deptObj.name,
+          confidence_pct: confidence,
+          severity_score: severity.score,
+          severity_level: severity.level,
+          repeat_pattern_detected: isRepeat,
+          top_similarity_pct: similar.length ? similar[0].simPct : 0,
+          extracted_entities: entities,
+          pii_redacted: types.length ? types : ["None"],
+          automated_adverse_action: "BLOCKED_BY_POLICY (Advisory Only)"
+        };
+
+        state.filedComplaints.unshift({
+          ticketId,
+          place,
+          dept: deptObj.name,
+          safeText: clean,
+          piiTypes: types,
+          isRepeat,
+          severity,
+          confidence
+        });
+
+        document.getElementById("aiPlaceholder").classList.add("hidden");
+        document.getElementById("aiLiveOutput").classList.remove("hidden");
+        document.getElementById("aiTicketBadge").textContent = `${ticketId} Logged`;
+        document.getElementById("aiDeptBadge").textContent = `${deptObj.name} (${confidence}%)`;
+        document.getElementById("aiSeverityBadge").textContent = `Urgency: ${severity.level} (${severity.score}/100)`;
+        document.getElementById("aiSeverityBadge").className = severity.level === "CRITICAL" ? "pill pill-red" : "pill pill-amber";
+        document.getElementById("aiRepeatBadge").textContent = isRepeat ? "Repeat Cluster Match" : "New Area Ticket";
+        document.getElementById("aiRepeatBadge").className = isRepeat ? "pill pill-red" : "pill pill-slate";
+        document.getElementById("aiPiiBadge").textContent = types.length ? `Masked: ${types.join(", ")}` : "No PII Found";
+
+        document.getElementById("aiSafeText").textContent = clean;
+        document.getElementById("aiEntitiesLine").innerHTML =
+          `<b>Extracted Entities:</b> Duration: <code>${esc(entities.duration)}</code> • Site Sensitivity: <code>${esc(entities.sensitiveSite)}</code> • Repeat Cue: <code>${esc(entities.repeatCue)}</code>`;
+        document.getElementById("aiRootBox").innerHTML =
+          `<strong>AI Root Cause (${esc(place)}):</strong> ${esc(deptObj.rootCause)}` +
+          (signals.length ? `<br/><span class="box-sub">Matched bilingual keywords: ${esc(signals.join(", "))}</span>` : "");
+        document.getElementById("aiSolBox").innerHTML =
+          `<strong>Recommended Preventive Action (Target SLA: ${deptObj.slaDays} days):</strong><ol>${deptObj.solutions.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>`;
+
+        document.getElementById("aiSimList").innerHTML = similar.length
+          ? similar.map((s) => `
+              <div class="sim-item">
+                <span><strong>${esc(s.id)}</strong> (${esc(s.status)}) — ${esc(s.text.slice(0, 62))}...</span>
+                <span class="pill ${s.simPct >= 42 ? 'pill-red' : 'pill-slate'}">${s.simPct}% match</span>
+              </div>
+            `).join("")
+          : `<div class="box-sub" style="margin-top:4px;">No close historical duplicates above 18% similarity.</div>`;
+
+        document.getElementById("aiAuditPre").textContent = JSON.stringify(auditRecord, null, 2);
+        renderComplaintFeed();
+
+        if (syncMap) {
+          document.getElementById("areaQuery").value = place;
+          await loadArea(place);
+        } else if (state.currentLoc) {
+          const data = buildAreaData(state.currentLoc.shortName);
+          state.currentData = data;
+          renderBox1(state.currentLoc, data);
+          renderBox2(state.currentLoc, data);
+          renderBox3(state.currentLoc, data);
+        }
+
+        showToast(`${ticketId} analyzed (${severity.level}) & synced to Control Room!`);
+      }
+
+      /* =====================================================================
+         7. AI MODE 2: OFFICER PREVENTIVE ACTION BRIEF GENERATOR
+         ===================================================================== */
+      function generateOfficerDirective() {
+        if (!state.currentLoc || !state.currentData) return;
+        const loc = state.currentLoc;
+        const data = state.currentData;
+        const chosenDept = document.getElementById("dirDeptSelect").value;
+        const lang = document.getElementById("dirLangSelect").value;
+
+        const dept = chosenDept === "TOP"
+          ? data.depts[0]
+          : (data.depts.find((d) => d.name === chosenDept) || data.depts[0]);
+
+        const refId = `MP181-ADV-${hashSeed(loc.shortName + dept.name).toString(16).slice(0, 6).toUpperCase()}`;
+        const todayStr = new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+
+        let text = "";
+        if (lang === "hi") {
+          text =
+`MP CM HELPLINE 181 — PREVENTIVE ACTION BRIEF (ADVISORY ONLY)
+Ref ID: ${refId} | Date: ${todayStr}
+--------------------------------------------------------------------
+AREA / NAGAR   : ${loc.nagarName} (${loc.tehsil}, ${loc.district})
+PIN / COORDS   : ${loc.pin} | ${loc.lat.toFixed(4)} N, ${loc.lon.toFixed(4)} E
+DEPARTMENT     : ${dept.name}
+--------------------------------------------------------------------
+1. DIAGNOSTIC SUMMARY:
+   - Pichle 30 din mein is area mein ${dept.count} complaints (${dept.sharePct}% share) aayi hain.
+   - Repeat Rate: ${dept.repeatPct}% | Reopened / Unsatisfied: ${dept.reopenedPct}%.
+   - 7-Day Trend: ${data.surgePct >= 20 ? `SURGE ALERT (+${data.surgePct}% vs prior week)` : `Stable (${data.surgePct}%)`}.
+
+2. IDENTIFIED ROOT CAUSE:
+   ${dept.rootCause}
+
+3. RECOMMENDED PREVENTIVE STEPS (Target SLA: ${dept.slaDays} Days):
+   (1) ${dept.solutions[0]}
+   (2) ${dept.solutions[1]}
+   (3) ${dept.solutions[2]}
+
+4. GOVERNANCE GUARDRAIL:
+   Yeh brief sirf preventive planning aur field verification ke liye hai.
+   Iske basis par kisi bhi officer ya citizen ke khilaaf koi automated penalty nahi lagayi jayegi.`;
+        } else {
+          text =
+`MP CM HELPLINE 181 — PREVENTIVE ROOT-CAUSE ACTION BRIEF
+Ref ID: ${refId} | Date: ${todayStr}
+--------------------------------------------------------------------
+TARGET LOCALITY : ${loc.nagarName} (${loc.tehsil}, ${loc.district})
+PIN / GEO       : ${loc.pin} | ${loc.lat.toFixed(4)}° N, ${loc.lon.toFixed(4)}° E
+LINE DEPARTMENT : ${dept.name}
+--------------------------------------------------------------------
+1. RECURRING PATTERN EVIDENCE:
+   • 30-Day Volume: ${dept.count} grievances (${dept.sharePct}% of area load)
+   • Repeat Complaint Rate: ${dept.repeatPct}% | Premature/Reopened: ${dept.reopenedPct}%
+   • Rolling 7-Day Signal: ${data.surgePct >= 20 ? `ELEVATED SURGE (+${data.surgePct}% vs prior week)` : `Stable (${data.surgePct}%)`}
+
+2. LIKELY SERVICE-DELIVERY ROOT CAUSE:
+   ${dept.rootCause}
+
+3. PREVENTIVE INTERVENTION CHECKLIST (SLA Norm: ${dept.slaDays} Days):
+   1. ${dept.solutions[0]}
+   2. ${dept.solutions[1]}
+   3. ${dept.solutions[2]}
+
+4. GOVERNANCE & AUDIT NOTE:
+   Advisory-only output. Citizen PII has been stripped prior to aggregation.
+   No automated disciplinary or adverse action is triggered by this brief.`;
+        }
+
+        document.getElementById("directiveOutput").textContent = text;
+      }
+
+      /* =====================================================================
+         8. AI MODE 3: INTERACTIVE AI AREA ANALYST CHAT
+         ===================================================================== */
+      function appendChat(role, htmlText) {
+        const win = document.getElementById("chatWindow");
+        const div = document.createElement("div");
+        div.className = `chat-msg ${role === "user" ? "chat-user" : "chat-ai"}`;
+        div.innerHTML = htmlText;
+        win.appendChild(div);
+        win.scrollTop = win.scrollHeight;
+      }
+
+      function answerAnalystQuery(question) {
+        if (!state.currentLoc || !state.currentData) {
+          return "Area data is still loading. Please try again in a second.";
+        }
+        const q = question.toLowerCase();
+        const loc = state.currentLoc;
+        const data = state.currentData;
+        const top = data.depts[0];
+        const second = data.depts[1];
+
+        // Check if user asks about a specific department
+        const matchedDept = data.depts.find((d) => {
+          const n = d.name.toLowerCase();
+          return (q.includes("water") || q.includes("paani") || q.includes("phe")) && n.includes("phe") ||
+                 (q.includes("power") || q.includes("bijli") || q.includes("electric")) && n.includes("mpmkvvcl") ||
+                 (q.includes("drain") || q.includes("waste") || q.includes("garbage") || q.includes("kachra")) && n.includes("urban") ||
+                 (q.includes("ration") || q.includes("pds") || q.includes("food")) && n.includes("food") ||
+                 (q.includes("road") || q.includes("pothole") || q.includes("pwd")) && n.includes("pwd");
+        });
+
+        if (matchedDept) {
+          return `<strong>${esc(matchedDept.name)} in ${esc(loc.nagarName)}:</strong><br/>` +
+            `• Tickets: <b>${matchedDept.count}</b> (${matchedDept.sharePct}% share) | Repeat Rate: <b>${matchedDept.repeatPct}%</b> | Reopened: <b>${matchedDept.reopenedPct}%</b>.<br/>` +
+            `• <b>Root Cause:</b> ${esc(matchedDept.rootCause)}<br/>` +
+            `• <b>Top Fix:</b> ${esc(matchedDept.solution)}`;
+        }
+
+        if (q.includes("surge") || q.includes("spike") || q.includes("trend") || q.includes("7-day") || q.includes("wave")) {
+          const verdict = data.surgePct >= 20
+            ? `<span style="color:var(--red-text); font-weight:700;">Active 7-Day Surge (+${data.surgePct}% vs prior week)</span>`
+            : `<span style="color:var(--green-text); font-weight:700;">Stable (${data.surgePct >= 0 ? "+" : ""}${data.surgePct}% vs prior week)</span>`;
+          return `<strong>7-Day Trend Check for ${esc(loc.nagarName)}:</strong><br/>` +
+            `• Status: ${verdict}<br/>` +
+            `• Repeat complaints in last 7 days: <b>${data.last7Repeat}</b> out of <b>${data.total30}</b> monthly tickets.<br/>` +
+            `• Primary driver: <b>${esc(top.name)}</b> (${top.repeatPct}% repeat rate).`;
+        }
+
+        if (q.includes("plan") || q.includes("solution") || q.includes("fix") || q.includes("prevent") || q.includes("action")) {
+          return `<strong>Preventive Action Plan for ${esc(loc.nagarName)} (${esc(top.name)}):</strong><br/>` +
+            `1. ${esc(top.solutions[0])}<br/>` +
+            `2. ${esc(top.solutions[1])}<br/>` +
+            `3. ${esc(top.solutions[2])}<br/>` +
+            `<small style="color:var(--muted);">Switch to Mode 2 to copy this as a formal Officer Brief.</small>`;
+        }
+
+        if (q.includes("highest") || q.includes("top") || q.includes("worst") || q.includes("department") || q.includes("repeat")) {
+          return `<strong>Top Repeat Hotspots in ${esc(loc.nagarName)}:</strong><br/>` +
+            `1. <b>${esc(top.name)}</b> — <b>${top.repeatPct}% repeat rate</b> (${top.count} tickets, ${top.reopenedPct}% reopened).<br/>` +
+            `2. <b>${esc(second.name)}</b> — <b>${second.repeatPct}% repeat rate</b> (${second.count} tickets).<br/>` +
+            `• <b>Main Root Cause:</b> ${esc(top.rootCause)}`;
+        }
+
+        // Default comprehensive area summary
+        return `<strong>Executive AI Summary — ${esc(loc.nagarName)} (${esc(loc.district)}):</strong><br/>` +
+          `• <b>30-Day Volume:</b> ${data.total30} grievances | <b>Repeat Rate:</b> ${data.repeatRate}% (${data.repeat30} repeated).<br/>` +
+          `• <b>Highest Risk Dept:</b> ${esc(top.name)} (${top.repeatPct}% repeat, ${top.sharePct}% share).<br/>` +
+          `• <b>7-Day Trend:</b> ${data.surgePct >= 20 ? `Surge +${data.surgePct}%` : `Stable (${data.surgePct}%)`}.<br/>` +
+          `• <b>Recommended First Step:</b> ${esc(top.solution)}`;
+      }
+
+      /* =====================================================================
+         9. EVENT LISTENERS & BOOT
+         ===================================================================== */
+      // Theme Switcher
+      document.querySelectorAll(".theme-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".theme-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          document.body.setAttribute("data-theme", btn.dataset.themePick);
+        });
+      });
+
+      // AI Mode Switcher
+      document.querySelectorAll(".ai-mode-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".ai-mode-btn").forEach((b) => b.classList.remove("active"));
+          document.querySelectorAll(".ai-pane").forEach((p) => p.classList.remove("active"));
+          btn.classList.add("active");
+          document.getElementById(`aiPane-${btn.dataset.aimode}`).classList.add("active");
+          if (btn.dataset.aimode === "directive") generateOfficerDirective();
+        });
+      });
+
+      // Area Search & Quick Chips
+      document.getElementById("areaSearchForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const q = document.getElementById("areaQuery").value.trim();
+        if (!q) return;
+        document.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
+        loadArea(q);
+      });
+
+      document.querySelectorAll(".chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          document.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
+          chip.classList.add("active");
+          document.getElementById("areaQuery").value = chip.dataset.place;
+          loadArea(chip.dataset.place);
+        });
+      });
+
+      // Map Style Switcher
+      document.querySelectorAll(".map-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".map-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          state.mapStyle = btn.dataset.style;
+          if (state.currentLoc) applyMapIframe(state.currentLoc, state.mapStyle);
+        });
+      });
+
+      // Mode 1: Citizen Triage Form & Voice Dictation
+      document.getElementById("aiComplaintForm").addEventListener("submit", handleAIComplaintSubmit);
+      document.querySelectorAll(".ai-sample").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.getElementById("cmpText").value = AI_SAMPLES[btn.dataset.s] || "";
+        });
+      });
+
+      const voiceChk = document.getElementById("voiceConsent");
+      const micBtn = document.getElementById("btnVoiceMic");
+      voiceChk.addEventListener("change", () => { micBtn.disabled = !voiceChk.checked; });
+
+      micBtn.addEventListener("click", () => {
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) {
+          showToast("Voice API not supported in this browser — type your complaint directly.");
+          return;
+        }
+        const rec = new SR();
+        rec.lang = "hi-IN";
+        rec.interimResults = false;
+        micBtn.textContent = "🎙️ Listening...";
+        rec.onresult = (ev) => {
+          document.getElementById("cmpText").value = ev.results[0][0].transcript;
+          micBtn.textContent = "🎙️ Dictate";
+          showToast("Voice transcript captured! Click Run AI Triage.");
+        };
+        rec.onerror = () => {
+          micBtn.textContent = "🎙️ Dictate";
+          showToast("Mic permission denied or unavailable.");
+        };
+        rec.start();
+      });
+
+      // Mode 2: Officer Directive
+      document.getElementById("btnGenDirective").addEventListener("click", () => {
+        generateOfficerDirective();
+        showToast("Preventive Action Brief generated!");
+      });
+      document.getElementById("dirDeptSelect").addEventListener("change", generateOfficerDirective);
+      document.getElementById("dirLangSelect").addEventListener("change", generateOfficerDirective);
+
+      document.getElementById("btnCopyDirective").addEventListener("click", async () => {
+        const txt = document.getElementById("directiveOutput").textContent;
+        try {
+          await navigator.clipboard.writeText(txt);
+          showToast("Officer Action Brief copied to clipboard!");
+        } catch (err) {
+          showToast("Select and copy the brief text manually.");
+        }
+      });
+
+      // Mode 3: AI Area Analyst Chat
+      function submitAnalystChat(q) {
+        const cleanQ = q.trim();
+        if (!cleanQ) return;
+        appendChat("user", esc(cleanQ));
+        const reply = answerAnalystQuery(cleanQ);
+        setTimeout(() => appendChat("ai", reply), 180);
+      }
+
+      document.getElementById("chatForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const inp = document.getElementById("chatInput");
+        submitAnalystChat(inp.value);
+        inp.value = "";
+      });
+
+      document.querySelectorAll(".chat-quick").forEach((btn) => {
+        btn.addEventListener("click", () => submitAnalystChat(btn.dataset.q));
+      });
+
+      // Default Boot
+      loadArea("Bhopal");
+    })();
+  </script>
+</body>
+</html>
