@@ -2218,6 +2218,199 @@ LINE DEPARTMENT : ${dept.name}
   </script>
 </body>
 </html>
+<!-- =====================================================================
+         PAGE 7: AI EMERGENCY TRAFFIC & AMBULANCE GREEN-CORRIDOR ROUTER (108)
+         ===================================================================== -->
+    <section id="page-ambulance" class="page-view" role="tabpanel" aria-label="AI Emergency Traffic and Ambulance Green Corridor Router">
+      <div class="ambulance-alert" role="note">
+        <div>
+          <strong>MP 108 / 112 AI Ambulance Green-Corridor &amp; Live Traffic Intelligence</strong>
+          <p>Fuses live traffic load with CM Helpline 181 roadblock hazards (potholes, trenching, waterlogging) and connects directly to Google Maps for the clearest patient-safe route.</p>
+        </div>
+        <a id="ambOpenBestGmaps" class="btn-primary ext-btn-link" href="https://www.google.com/maps/dir/?api=1&amp;origin=Kolar+Road,+Bhopal&amp;destination=AIIMS+Bhopal&amp;travelmode=driving" target="_blank" rel="noopener noreferrer">
+          Open Khali Route in Google Maps ↗
+        </a>
+      </div>
+
+      <div class="subnav-bar" id="ambSubNav" role="tablist" aria-label="Ambulance Traffic AI Views">
+        <button type="button" class="subnav-btn active" role="tab" aria-selected="true" data-sub="amb-router">
+          AI Green-Corridor &amp; Google Maps Connect
+        </button>
+        <button type="button" class="subnav-btn" role="tab" aria-selected="false" data-sub="amb-traffic">
+          Live City Traffic &amp; 181 Road-Hazard Monitor
+        </button>
+        <button type="button" class="subnav-btn" role="tab" aria-selected="false" data-sub="amb-hospitals">
+          108 / 112 Hospital Directory &amp; Dispatch Brief
+        </button>
+      </div>
+
+      <!-- SUB-OPTION 7A: ROUTE FINDER + LIVE GOOGLE MAPS EMBED -->
+      <div id="amb-router" class="sub-pane active">
+        <div class="two-col-grid">
+          <section class="panel" aria-labelledby="ambFormTitle">
+            <div class="panel-head">
+              <h2 id="ambFormTitle">Find Clearest Ambulance Route (Khali Rasta AI)</h2>
+              <span class="pill pill-green">Google Maps Connected</span>
+            </div>
+
+            <form id="ambRouteForm" class="stack-form">
+              <div class="form-row-2">
+                <div class="field-group">
+                  <label for="ambCitySelect">Madhya Pradesh City</label>
+                  <select id="ambCitySelect" class="field-select">
+                    <option value="Bhopal">Bhopal</option>
+                    <option value="Indore">Indore</option>
+                    <option value="Mandideep">Mandideep (Bhopal Metro)</option>
+                    <option value="Gwalior">Gwalior</option>
+                    <option value="Jabalpur">Jabalpur</option>
+                    <option value="Ujjain">Ujjain</option>
+                    <option value="Rewa">Rewa</option>
+                  </select>
+                </div>
+
+                <div class="field-group">
+                  <label for="ambPrioritySelect">Patient Emergency Priority</label>
+                  <select id="ambPrioritySelect" class="field-select">
+                    <option value="CRITICAL_ICU">Critical ICU / Cardiac (Max Priority)</option>
+                    <option value="URGENT_TRAUMA">Urgent Accident / Trauma</option>
+                    <option value="STANDARD_TRANSFER">Standard Hospital Transfer</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="ambOriginInput">Patient Pickup Location (Area / Nagar / GPS)</label>
+                <div class="search-form">
+                  <input type="text" id="ambOriginInput" class="field-input search-input" value="Kolar Road, Bhopal" maxlength="100" required />
+                  <button type="button" id="btnUseMyGps" class="btn-outline">Use My GPS</button>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="ambHospitalSelect">Destination Hospital</label>
+                <select id="ambHospitalSelect" class="field-select"></select>
+              </div>
+
+              <div id="ambCustomHospitalWrap" class="field-group hidden">
+                <label for="ambCustomHospitalInput">Enter Custom Hospital / Clinic Name</label>
+                <input type="text" id="ambCustomHospitalInput" class="field-input" maxlength="100" placeholder="e.g. Chirayu Medical College, Bhopal..." />
+              </div>
+
+              <label class="checkbox-row">
+                <input type="checkbox" id="ambAvoidHazardsCheck" checked />
+                <span>Avoid roads with active CM Helpline 181 pothole, digging, or waterlogging complaints</span>
+              </label>
+
+              <button type="submit" class="btn-primary">Calculate Khali Route &amp; Sync Google Maps</button>
+            </form>
+
+            <div class="detail-grid amb-kpi-grid">
+              <div class="detail-tile">
+                <span class="tile-label">Best Corridor ETA</span>
+                <strong id="ambBestEta" class="val-green">-- min</strong>
+              </div>
+              <div class="detail-tile">
+                <span class="tile-label">Time Saved vs Jam</span>
+                <strong id="ambTimeSaved">-- min</strong>
+              </div>
+              <div class="detail-tile">
+                <span class="tile-label">Corridor Traffic</span>
+                <strong id="ambBestCongestion">--%</strong>
+              </div>
+              <div class="detail-tile">
+                <span class="tile-label">Patient Smoothness</span>
+                <strong id="ambSmoothScore">--/100</strong>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel" aria-labelledby="ambMapHeading">
+            <div class="panel-head">
+              <h2 id="ambMapHeading">Google Maps Live Route Preview</h2>
+              <span class="pill pill-skin">Live Traffic Ready</span>
+            </div>
+            <div class="route-map-wrap">
+              <iframe
+                id="ambGoogleMapFrame"
+                title="Google Maps ambulance emergency route preview"
+                loading="lazy"
+                sandbox="allow-scripts allow-same-origin allow-popups"
+                referrerpolicy="no-referrer"
+              ></iframe>
+            </div>
+            <p id="ambMapRouteCaption" class="muted-text">Loading live Google Maps ambulance route preview...</p>
+          </section>
+        </div>
+
+        <section class="panel" aria-labelledby="ambRoutesHeading">
+          <div class="panel-head">
+            <h2 id="ambRoutesHeading">AI-Evaluated Ambulance Corridors (Ranked Clearest First)</h2>
+            <span class="muted-text">Click any button to launch live Google Maps turn-by-turn navigation</span>
+          </div>
+          <div id="ambRoutesGrid" class="cards-grid-3"></div>
+        </section>
+      </div>
+
+      <!-- SUB-OPTION 7B: LIVE CITY TRAFFIC & 181 HAZARD MONITOR -->
+      <div id="amb-traffic" class="sub-pane">
+        <section class="panel" aria-labelledby="ambTrafficCityTitle">
+          <div class="panel-head">
+            <div>
+              <h2 id="ambTrafficCityTitle">Live Traffic &amp; 181 Road-Hazard Monitor — Bhopal</h2>
+              <span class="muted-text" id="ambTrafficPeriod">Evaluating urban traffic window...</span>
+            </div>
+            <div class="btn-group">
+              <label for="ambTrafficCityFilter" class="sr-only">Filter traffic city</label>
+              <select id="ambTrafficCityFilter" class="field-select">
+                <option value="Bhopal">Bhopal</option>
+                <option value="Indore">Indore</option>
+                <option value="Mandideep">Mandideep</option>
+                <option value="Gwalior">Gwalior</option>
+                <option value="Jabalpur">Jabalpur</option>
+                <option value="Ujjain">Ujjain</option>
+                <option value="Rewa">Rewa</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="stat-strip">
+            <div class="mini-stat">
+              <span class="tile-label">Avg City Congestion</span>
+              <strong id="ambAvgCongestion">--%</strong>
+            </div>
+            <div class="mini-stat">
+              <span class="tile-label">Clear Green Corridors</span>
+              <strong id="ambClearCount" class="val-green">--</strong>
+            </div>
+            <div class="mini-stat">
+              <span class="tile-label">Emergency Helpline</span>
+              <strong class="val-red">108 / 112</strong>
+            </div>
+          </div>
+
+          <div id="ambTrafficList" class="dept-list"></div>
+        </section>
+      </div>
+
+      <!-- SUB-OPTION 7C: HOSPITAL DIRECTORY & DISPATCH BRIEF -->
+      <div id="amb-hospitals" class="sub-pane">
+        <section class="panel" aria-labelledby="ambHospDirTitle">
+          <div class="panel-head">
+            <h2 id="ambHospDirTitle">108 / 112 Emergency Trauma &amp; Hospital Directory</h2>
+            <span class="pill pill-green">1-Click Route &amp; Google Maps Connect</span>
+          </div>
+          <div id="ambHospitalGrid" class="cards-grid-2"></div>
+        </section>
+
+        <section class="panel" aria-labelledby="ambBriefHeading">
+          <div class="panel-head">
+            <h2 id="ambBriefHeading">108 / 112 Traffic Control Room Green-Corridor Brief</h2>
+            <button type="button" id="btnCopyAmbBrief" class="btn-outline">Copy Dispatch Brief</button>
+          </div>
+          <pre id="ambBriefOutput" class="directive-paper">Calculating green-corridor dispatch brief...</pre>
+        </section>
+      </div>
+    </section>
 <button type="button" class="nav-tab nav-tab-emergency" role="tab" aria-selected="false" aria-controls="page-ambulance" data-page="ambulance">
         7. Ambulance Traffic AI (108)
       </button>
