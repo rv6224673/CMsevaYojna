@@ -107,11 +107,6 @@
     return h >>> 0;
   }
 
-  /**
-   * Computes time-of-day traffic multiplier for Indian urban rush windows.
-   * @param {number} [hour24] 0..23
-   * @returns {{multiplier: number, periodLabel: string}}
-   */
   function getRushHourFactor(hour24 = new Date().getHours()) {
     const h = Number.isFinite(Number(hour24)) ? Number(hour24) : 11;
     if ((h >= 8 && h <= 11) || (h >= 17 && h <= 21)) {
@@ -123,10 +118,6 @@
     return { multiplier: 0.72, periodLabel: "Low Night / Off-Peak Window" };
   }
 
-  /**
-   * Counts active CM Helpline 181 roadblock grievances (PWD potholes, trenching,
-   * ULB drainage waterlogging) matching a city or corridor so the AI avoids bad roads.
-   */
   function countCivicRoadHazards(city, corridorName, grievanceList = []) {
     const cityLow = String(city || "").toLowerCase();
     const corrTokens = String(corridorName || "")
@@ -164,9 +155,6 @@
     };
   }
 
-  /**
-   * Generates a real-time corridor traffic snapshot for any MP city.
-   */
   function getCityTrafficSnapshot(city, grievanceList = [], hour24 = new Date().getHours()) {
     const matchedCity = Object.keys(CITY_CORRIDORS).find(
       (k) => k.toLowerCase() === String(city || "").toLowerCase()
@@ -220,10 +208,6 @@
     };
   }
 
-  /**
-   * Builds a safe, live Google Maps Directions URL with optional clear-corridor waypoint.
-   * Opens directly in Google Maps App / Web with live traffic routing.
-   */
   function buildGoogleMapsDirectionsUrl(origin, destination, waypoint = "") {
     const params = new URLSearchParams({
       api: "1",
@@ -237,19 +221,12 @@
     return `https://www.google.com/maps/dir/?${params.toString()}`;
   }
 
-  /**
-   * Builds a CSP-safe Google Maps embed URL showing the ambulance route preview.
-   */
   function buildGoogleMapsEmbedUrl(origin, destination) {
     const saddr = encodeURIComponent(String(origin || "Bhopal, Madhya Pradesh").trim());
     const daddr = encodeURIComponent(String(destination || "AIIMS Bhopal, Madhya Pradesh").trim());
     return `https://maps.google.com/maps?saddr=${saddr}&daddr=${daddr}&dirflg=d&output=embed`;
   }
 
-  /**
-   * Evaluates 3 ambulance routes (Best Green-Corridor, Smooth Patient Bypass, Direct Arterial)
-   * using traffic congestion, road-grievance hazards, signal count, and emergency severity.
-   */
   function evaluateAmbulanceRoutes({
     city = "Bhopal",
     origin = "Kolar Road, Bhopal",
@@ -319,9 +296,6 @@
     };
   }
 
-  /**
-   * Generates a formal 108/112 Traffic Control Room Green-Corridor Clearance Brief.
-   */
   function generateGreenCorridorBrief(routePlan) {
     const best = routePlan.bestRoute;
     const ref = `MP108-GC-${(hashText(routePlan.origin + routePlan.destination) % 900000 + 100000)}`;
@@ -335,53 +309,60 @@
       `TARGET HOSPITAL  : ${routePlan.destination}`,
       `RECOMMENDED PATH : ${best.corridorName} (Via ${best.waypoint})`,
       "------------------------------------------------------------------------",
-      `1. ROUTE TELEMETRY:`,
+      "1. ROUTE TELEMETRY:",
       `   * Estimated Arrival (ETA) : ${best.etaMins} mins (Saves ~${best.timeSavedMins} mins vs congested arterial)`,
       `   * Distance & Signals      : ${best.distanceKm} km | ${best.signals} traffic intersections`,
       `   * Traffic Congestion      : ${best.congestionPct}% (${best.status}) | Patient Smoothness: ${best.smoothnessScore}/100`,
       `   * CM Helpline 181 Hazards : ${best.civicHazards} flagged road issues avoided`,
       "",
-      `2. TRAFFIC CONTROL ROOM COORDINATION:`,
+      "2. TRAFFIC CONTROL ROOM COORDINATION:",
       `   * Pre-clear signals along ${best.waypoint} corridor for uninterrupted ambulance passage.`,
       `   * Alert destination emergency triage desk (${routePlan.destination}) with ${best.etaMins}-min ETA.`,
       "",
-      `3. LIVE GOOGLE MAPS DRIVER NAVIGATION LINK:`,
+      "3. LIVE GOOGLE MAPS DRIVER NAVIGATION LINK:",
       `   ${best.googleMapsUrl}`,
       "",
-      `GOVERNANCE NOTE: Advisory emergency routing support only. Zero citizen PII stored.`
+      "GOVERNANCE NOTE: Advisory emergency routing support only. Zero citizen PII stored."
     ].join("\n");
   }
 
   /* =========================================================================
-     3. BROWSER UI CONTROLLER (ZERO innerHTML, ZERO INLINE STYLES)
+     3. BROWSER UI CONTROLLER (DIRECT EDITABLE HOSPITAL INPUT + DATALIST)
      ========================================================================= */
   function initBrowserController(getAppState, onAuditLog, showToast) {
     const DOM = root.SevaDOM;
     const Core = root.SevaCore;
     if (!DOM || !Core) return null;
 
-    const { el, mount, createPill, createProgressRow, createEmptyRow } = DOM;
+    const { el, mount, createPill, createProgressRow } = DOM;
     const ambState = {
       activeCity: "Bhopal",
       lastPlan: null
     };
 
     function populateHospitalDropdown(city) {
-      const sel = document.getElementById("ambHospitalSelect");
-      if (!sel) return;
+      const datalist = document.getElementById("ambHospitalList");
+      const input = document.getElementById("ambHospitalInput");
       const list = MP_HOSPITALS[city] || MP_HOSPITALS.Bhopal;
-      mount(sel, [
-        ...list.map((h) => el("option", { value: h.address, text: `${h.name} — ${h.type}` })),
-        el("option", { value: "CUSTOM", text: "Custom Hospital / Clinic (Type Below)" })
-      ]);
-      const customWrap = document.getElementById("ambCustomHospitalWrap");
-      if (customWrap) customWrap.classList.add("hidden");
+
+      if (datalist) {
+        mount(
+          datalist,
+          list.map((h) => el("option", { value: h.address, text: `${h.name} — ${h.type}` }))
+        );
+      }
+      if (input && list.length > 0) {
+        input.value = list[0].address;
+      }
     }
 
     function renderTrafficMonitor(city) {
       const appState = getAppState();
       const grievances = appState.analysis ? appState.analysis.enriched : [];
       const snap = getCityTrafficSnapshot(city, grievances);
+
+      const cityFilter = document.getElementById("ambTrafficCityFilter");
+      if (cityFilter) cityFilter.value = snap.city;
 
       document.getElementById("ambTrafficCityTitle").textContent = `Live Traffic & 181 Road-Hazard Monitor — ${snap.city}`;
       document.getElementById("ambTrafficPeriod").textContent = snap.periodLabel;
@@ -432,7 +413,7 @@
         routeBtn.addEventListener("click", () => {
           document.getElementById("ambCitySelect").value = city;
           populateHospitalDropdown(city);
-          document.getElementById("ambHospitalSelect").value = h.address;
+          document.getElementById("ambHospitalInput").value = h.address;
           const finderBtn = document.querySelector('#ambSubNav .subnav-btn[data-sub="amb-router"]');
           if (finderBtn) finderBtn.click();
           runRouteSearch();
@@ -460,9 +441,7 @@
       const appState = getAppState();
       const city = document.getElementById("ambCitySelect").value || "Bhopal";
       const rawOrigin = Core.sanitizeInput(document.getElementById("ambOriginInput").value, 100);
-      const hospSel = document.getElementById("ambHospitalSelect").value;
-      const rawCustomHosp = Core.sanitizeInput(document.getElementById("ambCustomHospitalInput").value, 100);
-      const destination = hospSel === "CUSTOM" ? (rawCustomHosp || `District Hospital, ${city}`) : hospSel;
+      const destination = Core.sanitizeInput(document.getElementById("ambHospitalInput").value, 120);
       const priority = document.getElementById("ambPrioritySelect").value;
       const avoidHazards = document.getElementById("ambAvoidHazardsCheck").checked;
 
@@ -489,7 +468,6 @@
       });
       ambState.lastPlan = plan;
 
-      // Update Top Summary Banner & Live Embedded Google Maps Route Preview
       const best = plan.bestRoute;
       document.getElementById("ambBestEta").textContent = `${best.etaMins} min`;
       document.getElementById("ambTimeSaved").textContent = `Saves ~${best.timeSavedMins} min`;
@@ -504,7 +482,6 @@
       document.getElementById("ambMapRouteCaption").textContent =
         `Live Google Maps Route: ${plan.origin} -> ${plan.destination} (Recommended via ${best.waypoint})`;
 
-      // Render 3 Ranked AI Routes
       const routeCards = plan.routes.map((r) => {
         const gmapsLink = el("a", {
           className: r.isRecommended ? "btn-primary ext-btn-link" : "btn-outline ext-btn-link",
@@ -558,8 +535,9 @@
 
     function wireEvents() {
       const citySel = document.getElementById("ambCitySelect");
-      const hospSel = document.getElementById("ambHospitalSelect");
-      if (!citySel || !hospSel) return;
+      const hospInput = document.getElementById("ambHospitalInput");
+      const clearHospBtn = document.getElementById("btnClearHospital");
+      if (!citySel || !hospInput) return;
 
       citySel.addEventListener("change", () => {
         const city = citySel.value;
@@ -569,10 +547,12 @@
         runRouteSearch();
       });
 
-      hospSel.addEventListener("change", () => {
-        const wrap = document.getElementById("ambCustomHospitalWrap");
-        wrap.classList.toggle("hidden", hospSel.value !== "CUSTOM");
-      });
+      if (clearHospBtn) {
+        clearHospBtn.addEventListener("click", () => {
+          hospInput.value = "";
+          hospInput.focus();
+        });
+      }
 
       document.getElementById("ambRouteForm").addEventListener("submit", (e) => {
         e.preventDefault();
